@@ -1,0 +1,59 @@
+# Builds the site with Quarto and publishes it to GitHub Pages.
+# Runs on every push to main, or by hand from the repository's Actions tab.
+
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Only one publish at a time; let a running one finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      TZ: America/Chicago  # so "Last updated" uses Chicago dates
+    steps:
+      - name: Get the site's files
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # full history, needed for the next step
+
+      # Files look brand new on GitHub's servers. Give index.qmd the date of its
+      # last commit so "Last updated" means the last time the page changed.
+      - name: Restore the page's last-modified date
+        run: touch -d "$(git log -1 --format=%cI -- index.qmd)" index.qmd
+
+      - name: Install Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.10.18  # same version used to build the site locally
+
+      - name: Build the site
+        run: quarto render
+
+      - name: Save the built site for publishing
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
