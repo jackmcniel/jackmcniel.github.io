@@ -9,10 +9,12 @@ My academic website, built with [Quarto](https://quarto.org) and published free 
 | `index.qmd` | All the text on the main page, in Markdown. **You'll edit this most.** |
 | `cv.qmd` | Stand-in page for the CV link until the PDF is ready. |
 | `custom.scss` | How the site looks. Colors, fonts, sizes, and spacing are settings at the top. |
-| `images/` | Your photo, plus project images for the saved Research section. |
+| `404.qmd` | The "Page not found" page. |
+| `images/` | Your photo, the tab icon, the link-preview picture, and project images for the saved Research section. |
 | `_research-section.md` | The Research section, saved for later. Not on the site. |
 | `_quarto.yml` | Site-wide Quarto settings. |
 | `scroll-spy.js` | Highlights the link for the section you're reading. |
+| `links.js` | Makes the email address clickable while hiding it from spam bots. |
 | `.github/workflows/publish.yml` | Tells GitHub how to build and publish the site. |
 | `.gitignore` | Lists files Git should ignore, such as the built site. |
 
@@ -61,10 +63,22 @@ To add a job, copy a whole block from the experience list, from `:::: {.group}` 
 
 If you have another role at the same organization, or another term of teaching, add its date and title inside the existing block instead. Newest goes first.
 
+## Change your email address
+
+In `index.qmd`, find the line with `data-user` and `data-domain`. Change the part before the @ in `data-user`, the part after it in `data-domain`, and the spelled-out text people see. Never write the whole address with an @ anywhere in this repository, since spam bots look for that. `links.js` joins the two halves when someone clicks.
+
 ## Change your photo
 
 1. Export it as a JPG, upright in a 4:5 shape, at 400 × 500 pixels or larger. That's twice its size on the page, so it looks sharp. Aim for under 300 KB. Other shapes work, but the edges get cropped.
 2. Save it in `images/` as `headshot.jpg`, replacing the old one.
+
+## Change the tab icon, link preview, or site description
+
+- **Tab icon:** `images/favicon.png` (32 × 32 pixels) and `images/apple-touch-icon.png` (180 × 180, for phone home screens).
+- **Link preview:** `images/og-card.png` (1200 × 630) is the picture shown when someone shares the site. It says what you do, so replace it if that changes.
+- **Description:** the `description` line in `_quarto.yml` is what search engines and link previews show.
+
+To replace a picture, save the new one under the same name and size. Other sites keep old previews for a while.
 
 ## Bring back the Research section
 
@@ -86,7 +100,7 @@ The "CV" link at the bottom of the left column goes to `cv.qmd`, a stand-in page
 
 1. Create a folder called `files` and put your PDF in it as `cv.pdf`.
 2. In `index.qmd`, change `[CV](cv.qmd)` to `[CV](files/cv.pdf)`. Leave the `{.contact-text}` after it alone.
-3. In `_quarto.yml`, delete the line `- cv.qmd` under `render:`, and add this line under `resources:`, lined up with `- scroll-spy.js`:
+3. In `_quarto.yml`, delete the line `- cv.qmd` under `render:`, and add this line under `resources:`, lined up with `- links.js`:
 
    ```yaml
        - files/cv.pdf
@@ -133,6 +147,6 @@ Do these in order. Verifying first stops anyone else from claiming your domain o
 
 5. **Wait, then turn on HTTPS.** DNS changes can take up to a day. When the Pages settings show the DNS check passed, tick **Enforce HTTPS**.
 
-6. **Update the site's address.** In `_quarto.yml`, change `site-url` to `https://jackmcniel.com`, then commit and push.
+6. **Update the site's address.** In `_quarto.yml`, change `site-url` to `https://jackmcniel.com`, then commit and push. Link previews and the sitemap use this address, so don't skip it.
 
 The old address, jackmcniel.github.io, will forward to the new one.

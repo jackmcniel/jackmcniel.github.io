@@ -28,11 +28,17 @@
       document.documentElement.scrollHeight - window.innerHeight;
     if (window.scrollY >= maxScroll - 2) return sections.length - 1;
 
-    // Otherwise it's the last section that starts above an invisible line. The
-    // line sits 25% of the way down the window at the top of the page and
-    // slides to 60% at the bottom, because later sections can't scroll as high.
-    const progress = window.scrollY / maxScroll;
-    const line = window.innerHeight * (0.25 + 0.35 * progress);
+    // Otherwise it's the last section that starts above an invisible line, 25%
+    // of the way down the window. Where the page is too short for the last
+    // section to scroll up that far (phones and tablets), the line slides down
+    // to 60% as you near the bottom, so later sections still get their turn.
+    let line = window.innerHeight * 0.25;
+    const lastTop =
+      sections[sections.length - 1].getBoundingClientRect().top +
+      window.scrollY;
+    if (lastTop - maxScroll > line) {
+      line += window.innerHeight * 0.35 * (window.scrollY / maxScroll);
+    }
     let index = 0;
     sections.forEach((section, i) => {
       if (section.getBoundingClientRect().top <= line) index = i;

@@ -23,7 +23,8 @@ pagetitle: "Jack McNiel"
 </nav>
 
 ::: {.icon-links}
-[jomcniel [at] gmail [dot] com]{.contact-text}
+<!-- links.js makes the email address clickable. Keep the two halves separate. -->
+<a class="contact-text" data-user="jomcniel" data-domain="gmail.com">jomcniel [at] gmail [dot] com</a>
 
 [CV](cv.qmd){.contact-text}
 

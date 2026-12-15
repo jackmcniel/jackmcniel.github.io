@@ -6,14 +6,25 @@ project:
   render:
     - index.qmd            # only the pages listed here (keeps README.md from becoming one)
     - cv.qmd
+    - 404.qmd
   resources:               # files copied into the published site as they are
     - scroll-spy.js
+    - links.js
+    - images/apple-touch-icon.png
 
 website:
-  site-url: https://jackmcniel.github.io
+  site-url: https://jackmcniel.github.io   # change this when jackmcniel.com is connected
+  favicon: images/favicon.png
+  image: images/og-card.png                # picture shown when the site is shared as a link
+  open-graph: true
+  twitter-card: true
   search: false
 
 lang: en
+
+# Shown by search engines and in link previews. (Quarto only uses it from here,
+# not from under "website" above.)
+description: "Jack McNiel is a Northwestern University senior researching how people learn to read, question, and work with data outside formal classrooms."
 
 format:
   html:
@@ -32,8 +43,8 @@ format:
 
     include-in-header:
       text: |
-        <!-- No site icon yet; this stops browsers from looking for a missing one. -->
-        <link rel="icon" href="data:,">
+        <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
     include-after-body:
       text: |
-        <script src="scroll-spy.js"></script>
+        <script src="/scroll-spy.js"></script>
+        <script src="/links.js"></script>

@@ -256,10 +256,11 @@ main {
 }
 
 // =====================================================================
-// SIMPLE PAGES (cv.qmd): a few centered lines, no left column
+// SIMPLE PAGES (cv.qmd and 404.qmd): a few centered lines, no left column
 // =====================================================================
 
-.simple-page {
+// "#quarto-content >" is there to outrank padding that Quarto adds itself.
+#quarto-content > .simple-page {
   padding: $page-top $mobile-padding;
   color: $color-paragraph;
   text-align: center;
@@ -504,6 +505,12 @@ h2 {
     max-width: $content-width + 2 * $column-gap;
     margin: 0 auto;
     padding: $page-top $column-gap $content-bottom;
+  }
+
+  // Teaching is short, so the page would end before its heading could reach the
+  // top of the window. This makes room, so its link works like the others.
+  #teaching {
+    min-height: calc(100vh - #{$content-bottom});
   }
 
   #about {

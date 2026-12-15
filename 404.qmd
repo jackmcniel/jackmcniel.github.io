@@ -1,0 +1,13 @@
+---
+pagetitle: "Page not found | Jack McNiel"
+---
+
+<!-- Shown for any address on the site that doesn't exist. -->
+
+<main class="simple-page">
+
+<h1>Page not found</h1>
+
+[Back to home](index.qmd)
+
+</main>
