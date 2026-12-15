@@ -106,10 +106,6 @@ GitHub rebuilds the site in a minute or two. The repository's **Actions** tab sh
 
 Search `index.qmd` for `[` to find the bracketed ones. Square brackets are also used for links, so look for the phrases below.
 
-**Links**
-
-- [ ] LinkedIn: `YOUR-HANDLE`
-
 **About**
 
 - [ ] `[One line on PhD plans.]`
