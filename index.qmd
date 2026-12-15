@@ -16,8 +16,9 @@ pagetitle: "Jack McNiel"
 <nav class="section-nav" aria-label="Page sections">
 
 - [About](#about)
-- [Research](#research)
+- [News](#news)
 - [Experience](#experience)
+- [Teaching](#teaching)
 
 </nav>
 
@@ -42,67 +43,61 @@ pagetitle: "Jack McNiel"
 :::: {.bio}
 I'm a senior at Northwestern University studying Statistics and Learning Sciences, with a certificate in Human-Computer Interaction.
 
-I study how people learn to read, question, and work with data outside formal classrooms. I work with [Matthew Kay](https://www.mjskay.com){target="_blank" rel="noopener"} in the Midwest Uncertainty Collective and [David Uttal](https://sites.northwestern.edu/davidhuttal){target="_blank" rel="noopener"} in the Spatial Thinking and Representations Lab. [One line on PhD plans.]
+I study how people learn to read, question, and work with data outside formal classrooms. I work with [Matthew Kay](https://www.mjskay.com){target="_blank" rel="noopener"} in the [Midwest Uncertainty Collective](https://mucollective.northwestern.edu){target="_blank" rel="noopener"} and [David Uttal](https://sites.northwestern.edu/davidhuttal){target="_blank" rel="noopener"} in the [Spatial Thinking and Representations Lab](https://uttallab.northwestern.edu){target="_blank" rel="noopener"}.
 ::::
 
 :::::
 
-<!-- ============ RESEARCH ============ -->
+<!-- ============ NEWS ============ -->
 
-## Research {#research}
-
-::: {.intro}
-Most of my work asks how people learn with and from data outside formal education. I combine qualitative fieldwork with surveys and standardized assessments.
-:::
-
-::: {.project}
-![](images/project-reddit.svg){.thumbnail fig-alt="Placeholder image for Visualization Literacy in the Wild"}
-
-### Visualization Literacy in the Wild
-
-A digital ethnography of r/dataisbeautiful and r/dataisugly, and a survey measuring visualization literacy and critical evaluation.
-
-[Jolie Matthews, Matthew Kay · [Honors thesis, 2026–27]{.status}]{.meta}
-:::
-
-::: {.project}
-![](images/project-projecting-the-public.svg){.thumbnail fig-alt="Placeholder image for Projecting the Public"}
-
-### Projecting the Public
-
-Proposes a framework for running empirical visualization studies with broader, more representative audiences.
-
-[Mandi Cai, Erik Nisbet, Matthew Kay · [Under review, IEEE TVCG]{.status}]{.meta}
-:::
-
-### News {#news}
+## News {#news}
 
 <!-- Newest first. The first line is the date and the line after ":" is the
      news, as one plain sentence. Links are fine. -->
 
 ::: {.entries}
-[Mon YYYY]
+Apr 2027
 
-:   [News item]
+:   Presenting "Unpacking Video Game Experience and Individual Differences in Mental Rotation" at the [Midwestern Psychological Association conference](https://midwesternpsych.org/){target="_blank" rel="noopener"} (MPA 2027).
 
-[Mon YYYY]
+Nov 2026
 
-:   [News item]
+:   Received a [School of Education and Social Policy Opportunities Fund Award](https://www.sesp.northwestern.edu/undergraduate/co-curricular-activities/opportunities-fund.html){target="_blank" rel="noopener"} [for my honors thesis].
 
-[Mon YYYY]
+Nov 2026
 
-:   [News item]
+:   Received an [Advanced Academic Year Undergraduate Research Grant](https://undergradresearch.northwestern.edu/funding/academic-year-urg-advanced){target="_blank" rel="noopener"} from Northwestern's Office of Undergraduate Research for my honors thesis.
+
+May 2026
+
+:   Presented "Projecting the Public: A Framework for Constructing Empirical Visualization Studies of Broader Audiences" at the [Northwestern Undergraduate Research & Arts Expo](https://undergradresearch.northwestern.edu/share/expo/){target="_blank" rel="noopener"}.
+
+Apr 2026
+
+:   Presented "Controller to Cognition: Adolescent Video Game Experience and Spatial Ability" at [MPA 2026](https://midwesternpsych.org/){target="_blank" rel="noopener"}.
+
+Jan 2026
+
+:   Received an [Academic Year Undergraduate Research Grant](https://undergradresearch.northwestern.edu/funding/ayurg){target="_blank" rel="noopener"} from Northwestern's Office of Undergraduate Research for a project looking at tool development for institutional memory in newsrooms.
+
+Apr 2025
+
+:   Presented "Dissecting Mental Rotation Tests: How Stimuli Influence Children's Spatial Performance" at [MPA 2025](https://midwesternpsych.org/){target="_blank" rel="noopener"}.
+
+May 2024
+
+:   Received a [Summer Internship Grant Program](https://www.northwestern.edu/careers/programs-opportunities/sigp/){target="_blank" rel="noopener"} award from Northwestern Career Advancement to support my data science internship at [Children's Mercy](https://www.childrensmercy.org/){target="_blank" rel="noopener"}.
 :::
 
 <!-- ============ EXPERIENCE ============ -->
 
 ## Professional Experience {#experience}
 
-<!-- "same-employer" groups several roles under one organization name. -->
+<!-- Each "group" is one organization, with a row for each role. -->
 
 ::::: {.entries}
 
-:::: {.same-employer}
+:::: {.group}
 [Wipfli]{.details}
 
 2026–
@@ -114,20 +109,57 @@ Proposes a framework for running empirical visualization studies with broader, m
 :   **Data & Analytics Consulting Intern**
 ::::
 
-2025
-
-:   **Data Science Intern**\
-    [Analytics Arts]{.details}
+:::: {.group}
+[Analytics Arts]{.details}
 
 2025
 
-:   **Data Science Intern**\
-    [Redwood Literacy]{.details}
+:   **Data Science Intern**
+::::
+
+:::: {.group}
+[Redwood Literacy]{.details}
+
+2025
+
+:   **Data Science Intern**
+::::
+
+:::: {.group}
+[Children's Mercy]{.details}
 
 2024
 
-:   **Data Science Intern**\
-    [Children's Mercy]{.details}
+:   **Data Science Intern**
+::::
+
+:::::
+
+<!-- ============ TEACHING ============ -->
+
+## Teaching {#teaching}
+
+::::: {.entries}
+
+:::: {.group}
+[Undergraduate Teaching Assistant, Department of Statistics and Data Science]{.details}
+
+Winter 2027
+
+:   **Data Visualization (STAT 302-0)**
+
+Fall 2026
+
+:   **Data Visualization (STAT 302-0)**
+
+Spring 2026
+
+:   **Data Visualization (STAT 302-0)**
+
+Spring 2025
+
+:   **Introduction to Statistics and Data Science (STAT 202-0)**
+::::
 
 :::::
 
