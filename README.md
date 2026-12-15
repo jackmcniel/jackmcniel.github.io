@@ -8,7 +8,8 @@ My academic website: one page, built with [Quarto](https://quarto.org) and publi
 | --- | --- |
 | `index.qmd` | All the text on the page, in Markdown. **You'll edit this most.** |
 | `custom.scss` | How the site looks. Colors, fonts, sizes, and spacing are settings at the top. |
-| `images/` | Your photo and the project images. |
+| `images/` | Your photo, plus project images for the saved Research section. |
+| `_research-section.md` | The Research section, saved for later. Not on the site. |
 | `_quarto.yml` | Site-wide Quarto settings. |
 | `scroll-spy.js` | Highlights the link for the section you're reading. |
 | `.github/workflows/publish.yml` | Tells GitHub how to build and publish the site. |
@@ -44,31 +45,39 @@ Sep 2026
 :   Started my honors thesis with [Matthew Kay](https://www.mjskay.com){target="_blank" rel="noopener"}.
 ```
 
-To add a job, do the same in the experience list. The organization goes on its own indented line:
+To add a job, copy a whole block from the experience list, from `:::: {.group}` to the closing `::::`, and change the text:
 
 ```markdown
+:::: {.group}
+[Organization]{.details}
+
 2027
 
-:   **Your role**\
-    [Organization]{.details}
+:   **Your role**
+::::
 ```
 
-The Wipfli block (`same-employer`) shows how to list several roles under one organization.
+If you have another role at the same organization, or another term of teaching, add its date and title inside the existing block instead. Newest goes first.
 
-## Add your photo and project images
+## Add your photo
 
-1. Export the image at about twice its display size so it looks sharp:
+1. Export it as a JPG, upright in a 4:5 shape, at 400 × 500 pixels or larger. That's twice its size on the page, so it looks sharp. Aim for under 300 KB. Other shapes work, but the edges get cropped.
+2. Save it in `images/` as `headshot.jpg`.
+3. In `index.qmd`, change `images/headshot.svg` to `images/headshot.jpg`.
 
-   | Image | Shape | Export size |
-   | --- | --- | --- |
-   | Your photo | 4:5, upright | 400 × 500 pixels or larger |
-   | Project images | 3:2, sideways | 240 × 160 pixels or larger |
+## Bring back the Research section
 
-   Use JPG for photos and PNG for screenshots or charts. Aim for under 300 KB each. Other shapes work, but the edges get cropped.
+The Research section, with both projects, is saved in `_research-section.md`. Quarto skips files that start with an underscore, so it isn't on the site. To restore it:
 
-2. Put the file in `images/`, for example `images/headshot.jpg`.
-3. In `index.qmd`, change the old file name to the new one, for example `images/headshot.svg` to `images/headshot.jpg`.
-4. For project images, also rewrite the `fig-alt` text to describe the picture. Screen readers read it aloud.
+1. In `index.qmd`, add this line where the section should go, with a blank line above and below it. Just before the `EXPERIENCE` comment works well:
+
+   ```markdown
+   {{< include _research-section.md >}}
+   ```
+
+2. Add `- [Research](#research)` to the section links near the top of `index.qmd`, in the same order as the sections on the page.
+
+The project images are still in `images/` and will publish again with the section. They're placeholders, so replace them with your own: 3:2, sideways, 240 × 160 pixels or larger. Update the file names and the `fig-alt` descriptions in `_research-section.md`. Screen readers read those descriptions aloud.
 
 ## Add a CV link later
 
@@ -104,18 +113,8 @@ GitHub rebuilds the site in a minute or two. The repository's **Actions** tab sh
 
 ## TODO: placeholders to replace
 
-Search `index.qmd` for `[` to find the bracketed ones. Square brackets are also used for links, so look for the phrases below.
-
-**About**
-
-- [ ] `[One line on PhD plans.]`
 - [ ] Your photo: `images/headshot.svg`
-
-**Research**
-
-- [ ] Visualization Literacy in the Wild image: `images/project-reddit.svg`, plus its `fig-alt` text
-- [ ] Projecting the Public image: `images/project-projecting-the-public.svg`, plus its `fig-alt` text
-- [ ] News: three items, each with `[Mon YYYY]` (write dates like "Sep 2026") and `[News item]`
+- [ ] The Nov 2026 Opportunities Fund news item in `index.qmd` ends with `[for my honors thesis]` in square brackets, which show on the page. Confirm the wording, then remove the brackets.
 
 ## Later: connect jackmcniel.com
 
