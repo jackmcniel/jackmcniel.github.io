@@ -8,16 +8,17 @@
 
 // ---- Fonts ----
 // If you change a font, change its name in the Google Fonts address too.
-$google-fonts: "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap";
+$google-fonts: "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap";
 $font-text:    "Source Sans 3", "Helvetica Neue", Arial, sans-serif; // everything except headings
 $font-heading: "Source Serif 4", Georgia, serif;                     // name and section headings
 $weight-normal:   400;  // regular text
+$weight-link:     500;  // links in the bio and news
 $weight-semibold: 600;  // headings, titles, active section link
 
 // ---- Colors ----
 $color-background:  #ffffff;  // page background
-$color-text:        #1a1a1a;  // main text and headings
-$color-paragraph:   #333333;  // long paragraphs
+$color-text:        #1a1a1a;  // name, headings, role titles, and section links
+$color-paragraph:   #333333;  // sentences: the bio, news, and other running text
 $color-secondary:   #555555;  // dates and details
 $color-accent:      #1f4e79;  // links, active section link, project status
 $color-divider:     #e3e3e3;  // thin horizontal lines
@@ -28,13 +29,14 @@ $size-name:       36px;  // "Jack McNiel"
 $size-section:    28px;  // News, Professional Experience, Teaching
 $size-project:    18px;  // project titles
 $size-paragraph:  18px;  // bio and intro paragraphs
-$size-nav:        17px;  // section links
+$size-nav:        16px;  // section links
 $size-text:       16px;  // list text and everything else
 $size-meta:       14px;  // collaborators, status, email address, CV link
 $size-icon:       20px;  // LinkedIn icon
 
-// ---- Line heights (multiples of the text size) ----
-$line-paragraph: 1.65;  // bio and intro paragraphs
+// ---- Line heights (plain numbers are multiples of the text size) ----
+$line-paragraph: 30px;  // bio and intro paragraphs
+$line-nav:       24px;  // section links
 $line-text:      1.5;   // everything else
 $line-heading:   1.25;  // name and headings
 
@@ -45,7 +47,7 @@ $content-width:   780px;   // widest the main column can get
 $column-gap:      64px;    // least space on either side of the main column
 $column-gap-max:  240px;   // most space between the left column and the main column
 $page-top:        64px;    // top of the window to the main content
-$sidebar-top:     62px;    // top of the window to the name; lines its capitals up with the bio's
+$sidebar-top:     61px;    // top of the window to the name; lines its capitals up with the bio's
 $sidebar-min-height: 400px; // keeps the email address off the section links in short windows
 $name-gap:        32px;    // between the name and the section links
 $icons-bottom:    32px;    // space under the icons
@@ -89,7 +91,7 @@ $focus-gap:         3px;    // between a link and its keyboard focus outline
 // ---- Images ----
 $photo-width:      200px;  // your photo; height follows from the 4:5 shape
 $photo-corners:    4px;    // rounded corners on your photo
-$photo-nudge:      9px;    // lowers the photo to line up with the first line of text
+$photo-nudge:      8px;    // lowers the photo to line up with the first line of text
 $thumbnail-width:  120px;  // project images; height follows from the 3:2 shape
 $thumbnail-corners: 3px;   // rounded corners on project images
 
@@ -138,8 +140,8 @@ h3 {
   opacity: 1;
 }
 
-// Links are marked by color alone, with an underline on hover and on keyboard
-// focus.
+// Links get an underline only on hover and on keyboard focus. In the bio and
+// news they're also slightly bolder, so color isn't the only thing marking them.
 a {
   text-decoration: none;
 
@@ -220,6 +222,7 @@ main {
   a {
     color: $color-text;
     font-size: $size-nav;
+    line-height: $line-nav;
 
     &:hover {
       color: $color-accent;
@@ -350,6 +353,7 @@ h2 {
 
   p {
     margin: 0 0 1em;
+    text-wrap: pretty; // avoids a last line with one word
   }
 
   p:last-child {
@@ -395,6 +399,7 @@ h2 {
 
   p {
     margin: 0 0 $project-text-gap;
+    color: $color-paragraph;
   }
 
   p:last-child {
@@ -450,7 +455,18 @@ h2 {
 
   dd {
     max-width: $entry-max-width;
+    color: $color-paragraph;
+    text-wrap: pretty;
   }
+
+  strong {
+    color: $color-text;
+  }
+}
+
+.bio a,
+.entries a {
+  font-weight: $weight-link;
 }
 
 .details {
@@ -488,7 +504,7 @@ h2 {
   .section-nav {
     // The links are taller than their text, so take that extra height off the
     // space above and below.
-    $extra: 0.5 * ($mobile-nav-height - $size-nav * $line-text);
+    $extra: 0.5 * ($mobile-nav-height - $line-nav);
     margin: ($mobile-nav-top - $extra) 0 ($mobile-nav-bottom - $extra);
 
     ul {

@@ -14,7 +14,7 @@ My academic website, built with [Quarto](https://quarto.org) and published free 
 | `_research-section.md` | The Research section, saved for later. Not on the site. |
 | `_quarto.yml` | Site-wide Quarto settings. |
 | `scroll-spy.js` | Highlights the link for the section you're reading. |
-| `links.js` | Makes the email address clickable while hiding it from spam bots. |
+| `links.js` | Makes the email address clickable while hiding it from spam bots, and tells screen readers which links open in a new tab. |
 | `.github/workflows/publish.yml` | Tells GitHub how to build and publish the site. |
 | `.gitignore` | Lists files Git should ignore, such as the built site. |
 
@@ -36,7 +36,7 @@ The `quarto` command is a shortcut to the copy of Quarto inside the Positron app
 Open `index.qmd`, change the words, and save. Some things you'll see in it:
 
 - `**bold**` makes bold text, and `[words](https://example.com)` makes a link.
-- For a link to another website, add `{target="_blank" rel="noopener"}` right after it so it opens in a new tab.
+- For a link to another website, add `{target="_blank" rel="noopener"}` right after it so it opens in a new tab. Screen readers are told so automatically.
 - Lines starting with `:::` mark the start and end of a layout block. Edit what's between them and leave the `:::` lines alone.
 - Use a conference's short name, and add `.nowrap` and its full name to the link so the name and year stay on one line: `[MPA 2027](https://midwesternpsych.org/){.nowrap title="Midwestern Psychological Association" target="_blank" rel="noopener"}`.
 - A backslash (`\`) at the end of a line starts a new line.

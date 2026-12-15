@@ -1,4 +1,4 @@
-// Small helper for links.
+// Two small helpers for links.
 
 // Email: index.qmd stores the two halves of the address separately, so spam
 // bots reading the page never see it whole. This turns the text into a link
@@ -11,4 +11,13 @@ document.querySelectorAll("a[data-user][data-domain]").forEach((link) => {
     const address = [link.dataset.user, link.dataset.domain].join("@");
     window.location.href = "mailto:" + address;
   });
+});
+
+// Outside links: tell screen readers that the link opens a new tab. The text
+// is hidden from view. LinkedIn keeps its own label, which is read instead.
+document.querySelectorAll('a[target="_blank"]').forEach((link) => {
+  const note = document.createElement("span");
+  note.className = "visually-hidden";
+  note.textContent = " (opens in new tab)";
+  link.append(note);
 });
