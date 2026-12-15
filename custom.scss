@@ -25,8 +25,7 @@ $color-placeholder: #e9eef3;  // shows behind an image until it loads
 
 // ---- Text sizes ----
 $size-name:       36px;  // "Jack McNiel"
-$size-section:    28px;  // Research, Experience
-$size-subsection: 21px;  // News
+$size-section:    28px;  // News, Professional Experience, Teaching
 $size-project:    18px;  // project titles
 $size-paragraph:  18px;  // bio and intro paragraphs
 $size-nav:        17px;  // section links
@@ -40,33 +39,43 @@ $line-text:      1.5;   // everything else
 $line-heading:   1.25;  // name and headings
 
 // ---- Page layout (992px and wider) ----
-$page-padding:    40px;    // space at the left and right edges
-$left-width:   220px;   // left column
+$page-padding:    40px;    // space between the window's left edge and the left column
+$left-width:      220px;   // left column
 $content-width:   780px;   // widest the main column can get
-$column-gap:      64px;    // space between the two columns
+$column-gap:      64px;    // least space on either side of the main column
 $page-top:        64px;    // top of the window to the name and main content
 $name-gap:        32px;    // between the name and the section links
-$icons-bottom:  32px;    // space under the icons
+$icons-bottom:    32px;    // space under the icons
 $content-bottom:  64px;    // space at the end of the page
 
 // ---- Page layout (phones and tablets) ----
 $mobile-padding: 20px;  // space at the left and right edges
 $mobile-top:     32px;  // space above the name, and above the main content
+$mobile-nav-top:    12px;  // between the name and the section links
+$mobile-nav-bottom: 8px;   // between the section links and the email address
+$mobile-nav-gap:    24px;  // between section links
+$mobile-nav-gap-narrow: 16px; // the same, on phones narrower than 360px
 
 // ---- Spacing inside the page ----
 $section-gap:       64px;   // between sections
 $section-inset:     48px;   // between a section's divider and its heading
 $heading-gap:       16px;   // under a heading
-$block-gap:         24px;   // around projects and between list entries
+$block-gap:         24px;   // between list entries and organizations, and around projects
 $photo-gap:         32px;   // between the photo and the bio
 $nav-gap:           12px;   // between section links
 $email-gap:         4px;    // between the email address and the icons
-$role-gap:          4px;    // between roles at the same organization
-$dates-width:       104px;  // left column of the news and experience lists
+$icon-gap:          4px;    // between icons
+$icon-padding:      8px;    // clickable space around each icon
+$role-gap:          4px;    // between rows in the same group
+$project-text-gap:  4px;    // between a project's title, description, and details
+$dates-width:       104px;  // left column of the news, experience, and teaching lists
+$skip-link-inset:   8px;    // around the "Skip to content" link
+$focus-gap:         3px;    // between a link and its keyboard focus outline
 
 // ---- Images ----
 $photo-width:      200px;  // your photo; height follows from the 4:5 shape
 $photo-corners:    4px;    // rounded corners on your photo
+$photo-nudge:      7px;    // lowers the photo to line up with the first line of text
 $thumbnail-width:  120px;  // project images; height follows from the 3:2 shape
 $thumbnail-corners: 3px;   // rounded corners on project images
 
@@ -115,10 +124,21 @@ h3 {
   opacity: 1;
 }
 
-a:focus-visible {
-  outline: 2px solid $color-accent;
-  outline-offset: 3px;
-  border-radius: 2px;
+// Links are marked by color alone, with an underline on hover and on keyboard
+// focus.
+a {
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: $focus-gap;
+    border-radius: 2px;
+  }
 }
 
 // Quarto adds an empty title area to every page; this site doesn't use it.
@@ -129,10 +149,10 @@ a:focus-visible {
 // Hidden until someone reaches it with the Tab key.
 .skip-link {
   position: absolute;
-  top: 8px;
-  left: 8px;
+  top: $skip-link-inset;
+  left: $skip-link-inset;
   z-index: 10;
-  padding: 8px 16px;
+  padding: $skip-link-inset (2 * $skip-link-inset);
   background: $color-background;
 
   &:not(:focus) {
@@ -171,7 +191,6 @@ main {
   h1 a {
     color: inherit;
     font-weight: inherit;
-    text-decoration: none;
   }
 }
 
@@ -188,7 +207,6 @@ main {
   a {
     color: $color-text;
     font-size: $size-nav;
-    text-decoration: none;
 
     &:hover {
       color: $color-accent;
@@ -206,17 +224,16 @@ main {
   p {
     display: flex;
     justify-content: center;
-    gap: 4px;
+    gap: $icon-gap;
     margin: 0;
   }
 
   a {
     display: flex;
-    padding: 8px;
+    padding: $icon-padding;
     color: $color-secondary;
     font-size: $size-icon;
     line-height: 1;
-    text-decoration: none;
 
     &:hover {
       color: $color-accent;
@@ -244,8 +261,10 @@ h2 {
   line-height: $line-heading;
 }
 
-#research,
-#experience {
+#news,
+#experience,
+#teaching,
+#research {
   margin-top: $section-gap;
   padding-top: $section-inset;
   border-top: 1px solid $color-divider;
@@ -279,6 +298,8 @@ h2 {
 
 // =====================================================================
 // PROJECTS
+// Not on the page right now. These styles are for _research-section.md; the
+// README explains how to bring that section back.
 // =====================================================================
 
 .project {
@@ -290,14 +311,14 @@ h2 {
   border-bottom: 1px solid $color-divider;
 
   h3 {
-    margin: 0 0 4px;
+    margin: 0 0 $project-text-gap;
     font-family: $font-text;
     font-size: $size-project;
     line-height: $line-heading;
   }
 
   p {
-    margin: 0 0 4px;
+    margin: 0 0 $project-text-gap;
   }
 
   p:last-child {
@@ -331,14 +352,8 @@ h2 {
 }
 
 // =====================================================================
-// NEWS AND EXPERIENCE LISTS
+// NEWS, EXPERIENCE, AND TEACHING LISTS
 // =====================================================================
-
-#news > h3 {
-  margin: $section-inset 0 $heading-gap;
-  font-size: $size-subsection;
-  line-height: $line-heading;
-}
 
 .entries dl {
   display: grid;
@@ -349,6 +364,7 @@ h2 {
   dt {
     color: $color-secondary;
     font-weight: $weight-normal;
+    white-space: nowrap;
   }
 
   dd,
@@ -361,10 +377,11 @@ h2 {
   color: $color-secondary;
 }
 
-// Several roles at one organization: its name sits above the roles, lined up
-// with them.
-.same-employer {
-  margin-bottom: $block-gap;
+// One organization: its name sits above its rows, lined up with them.
+.group {
+  & + & {
+    margin-top: $block-gap;
+  }
 
   > p {
     margin: 0 0 $role-gap $dates-width;
@@ -389,10 +406,14 @@ h2 {
   }
 
   .section-nav {
-    margin: 12px 0 8px;
+    margin: $mobile-nav-top 0 $mobile-nav-bottom;
 
     ul {
-      gap: 24px;
+      gap: $mobile-nav-gap;
+
+      @media (max-width: 359.98px) {
+        gap: $mobile-nav-gap-narrow;
+      }
     }
   }
 
@@ -416,9 +437,8 @@ h2 {
 @media (min-width: 992px) {
   #quarto-content > .site {
     display: grid;
-    grid-template-columns: $left-width minmax(0, $content-width);
-    column-gap: $column-gap;
-    padding: 0 $page-padding; // starts at the left edge; spare width stays on the right
+    grid-template-columns: $left-width minmax(0, 1fr);
+    padding: 0 0 0 $page-padding;
   }
 
   // Three rows: the name, the section links (taking all spare height), and the
@@ -440,8 +460,14 @@ h2 {
     }
   }
 
+  // Centered in the space to the right of the left column. The side padding
+  // keeps the two apart on narrower windows.
   main {
-    padding: $page-top 0 $content-bottom;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: $content-width + 2 * $column-gap;
+    margin: 0 auto;
+    padding: $page-top $column-gap $content-bottom;
   }
 
   #about {
@@ -454,6 +480,6 @@ h2 {
   // Letters start a little below the top of their line, so nudge the photo
   // down to meet them.
   .headshot {
-    margin-top: 7px;
+    margin-top: $photo-nudge;
   }
 }
