@@ -1,0 +1,39 @@
+# Settings for the whole site. Page text lives in index.qmd; styling in custom.scss.
+
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd            # the only page (keeps README.md from becoming one)
+  resources:               # files copied into the published site as they are
+    - files/cv.pdf
+    - scroll-spy.js
+
+website:
+  site-url: https://jackmcniel.github.io
+  search: false
+
+lang: en
+
+format:
+  html:
+    theme: [default, custom.scss]
+    page-layout: custom          # turns off Quarto's own page grid
+    title-block-style: none
+    toc: false
+    email-obfuscation: none
+
+    # Quarto extras this site doesn't use
+    anchor-sections: false
+    code-copy: false
+    citations-hover: false
+    footnotes-hover: false
+    crossrefs-hover: false
+
+    include-in-header:
+      text: |
+        <!-- No site icon yet; this stops browsers from looking for a missing one. -->
+        <link rel="icon" href="data:,">
+    include-after-body:
+      text: |
+        <script src="scroll-spy.js"></script>

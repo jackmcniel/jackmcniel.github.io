@@ -1,0 +1,8 @@
+# Quarto's rendered output and cache (GitHub rebuilds these on every push)
+/_site/
+/.quarto/
+
+# macOS folder settings
+.DS_Store
+
+**/*.quarto_ipynb
