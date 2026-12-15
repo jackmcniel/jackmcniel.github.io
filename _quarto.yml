@@ -1,10 +1,11 @@
-# Settings for the whole site. Page text lives in index.qmd; styling in custom.scss.
+# Settings for the whole site. Page text lives in the .qmd files; styling in custom.scss.
 
 project:
   type: website
   output-dir: _site
   render:
-    - index.qmd            # the only page (keeps README.md from becoming one)
+    - index.qmd            # only the pages listed here (keeps README.md from becoming one)
+    - cv.qmd
   resources:               # files copied into the published site as they are
     - scroll-spy.js
 

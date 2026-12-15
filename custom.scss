@@ -30,7 +30,7 @@ $size-project:    18px;  // project titles
 $size-paragraph:  18px;  // bio and intro paragraphs
 $size-nav:        17px;  // section links
 $size-text:       16px;  // list text and everything else
-$size-meta:       14px;  // collaborators, status, email address
+$size-meta:       14px;  // collaborators, status, email address, CV link
 $size-icon:       20px;  // LinkedIn icon
 
 // ---- Line heights (multiples of the text size) ----
@@ -63,7 +63,7 @@ $heading-gap:       16px;   // under a heading
 $block-gap:         24px;   // between list entries and organizations, and around projects
 $photo-gap:         32px;   // between the photo and the bio
 $nav-gap:           12px;   // between section links
-$email-gap:         4px;    // between the email address and the icons
+$contact-gap:       4px;    // between the email address, the CV link, and the icons
 $icon-gap:          4px;    // between icons
 $icon-padding:      8px;    // clickable space around each icon
 $role-gap:          4px;    // between rows in the same group
@@ -241,12 +241,43 @@ main {
   }
 }
 
-// Spelled out, not linked, so spam bots have a harder time collecting it.
-.email {
-  margin-bottom: $email-gap;
+// The email address and the CV link. The gap between rows is padding, so it
+// counts as part of the clickable area.
+.icon-links .contact-text {
+  padding: (0.5 * $contact-gap) 0;
   color: $color-secondary;
   font-size: $size-meta;
+  line-height: $line-text;
   white-space: nowrap;
+}
+
+.icon-links a.contact-text:hover {
+  color: $color-accent;
+}
+
+// =====================================================================
+// SIMPLE PAGES (cv.qmd): a few centered lines, no left column
+// =====================================================================
+
+.simple-page {
+  padding: $page-top $mobile-padding;
+  color: $color-paragraph;
+  text-align: center;
+
+  h1 {
+    margin: 0 0 $heading-gap;
+    font-size: $size-name;
+    line-height: $line-heading;
+  }
+
+  h1 a {
+    color: inherit;
+    font-weight: inherit;
+  }
+
+  p {
+    margin: 0 0 $heading-gap;
+  }
 }
 
 // =====================================================================
@@ -294,6 +325,11 @@ h2 {
   object-fit: cover;
   border-radius: $photo-corners;
   background: $color-placeholder;
+}
+
+// Keeps a short link, such as "MPA 2027", on one line.
+.nowrap {
+  white-space: nowrap;
 }
 
 // =====================================================================

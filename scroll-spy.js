@@ -6,6 +6,8 @@
 
 (function () {
   const links = Array.from(document.querySelectorAll(".section-nav a"));
+  if (links.length === 0) return; // pages without section links, like cv.qmd
+
   const sections = links.map((link) =>
     document.getElementById(link.hash.slice(1))
   );

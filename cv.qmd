@@ -1,0 +1,20 @@
+---
+pagetitle: "CV | Jack McNiel"
+include-in-header:
+  - text: |
+      <!-- Keeps this stand-in page out of search results. -->
+      <meta name="robots" content="noindex">
+---
+
+<!-- Stand-in page until the CV is ready. The README says how to swap in the
+     PDF and delete this file. -->
+
+<main class="simple-page">
+
+<h1><a href="index.html">Jack McNiel</a></h1>
+
+CV work in progress :-)
+
+[Back to home](index.qmd)
+
+</main>

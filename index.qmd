@@ -23,7 +23,9 @@ pagetitle: "Jack McNiel"
 </nav>
 
 ::: {.icon-links}
-[jomcniel [at] gmail [dot] com]{.email}
+[jomcniel [at] gmail [dot] com]{.contact-text}
+
+[CV](cv.qmd){.contact-text}
 
 [[]{.bi .bi-linkedin aria-hidden="true"}](https://www.linkedin.com/in/jackmcniel/){aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"}
 :::
@@ -41,9 +43,9 @@ pagetitle: "Jack McNiel"
 ![](images/headshot.jpg){.headshot fig-alt="Photo of Jack McNiel"}
 
 :::: {.bio}
-I'm a senior at Northwestern University studying Statistics and Learning Sciences, with a certificate in Human-Computer Interaction.
+I'm a senior at Northwestern University studying Statistics and Learning Sciences, with a certificate in Human-Computer Interaction. I study how people learn to read, question, and work with data outside formal classrooms. I'm broadly interested in how visualization literacy develops in everyday settings like online communities, and in how researchers can better study the general public, which lets me work across human-computer interaction, information visualization, the learning sciences, and cognitive psychology.
 
-I study how people learn to read, question, and work with data outside formal classrooms. I work with [Matthew Kay](https://www.mjskay.com){target="_blank" rel="noopener"} in the [Midwest Uncertainty Collective](https://mucollective.northwestern.edu){target="_blank" rel="noopener"} and [David Uttal](https://sites.northwestern.edu/davidhuttal){target="_blank" rel="noopener"} in the [Spatial Thinking and Representations Lab](https://uttallab.northwestern.edu){target="_blank" rel="noopener"}.
+I work with [Matthew Kay](https://www.mjskay.com){target="_blank" rel="noopener"} in the [Midwest Uncertainty Collective](https://mucollective.northwestern.edu){target="_blank" rel="noopener"} and [David Uttal](https://sites.northwestern.edu/davidhuttal){target="_blank" rel="noopener"} in the [Spatial Thinking and Representations Lab](https://uttallab.northwestern.edu){target="_blank" rel="noopener"}. My honors thesis, "Visualization Literacy In The Wild," is a digital ethnography of the Reddit communities r/dataisbeautiful and r/dataisugly, paired with a survey measuring visualization literacy and critical evaluation. My research has been supported by Northwestern's Office of Undergraduate Research and the School of Education and Social Policy.
 ::::
 
 :::::
@@ -58,11 +60,11 @@ I study how people learn to read, question, and work with data outside formal cl
 ::: {.entries}
 Apr 2027
 
-:   Presenting "Unpacking Video Game Experience and Individual Differences in Mental Rotation" at the [Midwestern Psychological Association conference](https://midwesternpsych.org/){target="_blank" rel="noopener"} (MPA 2027).
+:   Presenting "Unpacking Video Game Experience and Individual Differences in Mental Rotation" at [MPA 2027](https://midwesternpsych.org/){.nowrap title="Midwestern Psychological Association" target="_blank" rel="noopener"}.
 
 Nov 2026
 
-:   Received a [School of Education and Social Policy Opportunities Fund Award](https://www.sesp.northwestern.edu/undergraduate/co-curricular-activities/opportunities-fund.html){target="_blank" rel="noopener"} [for my honors thesis].
+:   Received a [School of Education and Social Policy Opportunities Fund Award](https://www.sesp.northwestern.edu/undergraduate/co-curricular-activities/opportunities-fund.html){target="_blank" rel="noopener"} for my honors thesis.
 
 Nov 2026
 
@@ -74,7 +76,7 @@ May 2026
 
 Apr 2026
 
-:   Presented "Controller to Cognition: Adolescent Video Game Experience and Spatial Ability" at [MPA 2026](https://midwesternpsych.org/){target="_blank" rel="noopener"}.
+:   Presented "Controller to Cognition: Adolescent Video Game Experience and Spatial Ability" at [MPA 2026](https://midwesternpsych.org/){.nowrap title="Midwestern Psychological Association" target="_blank" rel="noopener"}.
 
 Jan 2026
 
@@ -82,7 +84,7 @@ Jan 2026
 
 Apr 2025
 
-:   Presented "Dissecting Mental Rotation Tests: How Stimuli Influence Children's Spatial Performance" at [MPA 2025](https://midwesternpsych.org/){target="_blank" rel="noopener"}.
+:   Presented "Dissecting Mental Rotation Tests: How Stimuli Influence Children's Spatial Performance" at [MPA 2025](https://midwesternpsych.org/){.nowrap title="Midwestern Psychological Association" target="_blank" rel="noopener"}.
 
 May 2024
 
@@ -142,7 +144,7 @@ May 2024
 ::::: {.entries}
 
 :::: {.group}
-[Undergraduate Teaching Assistant, Department of Statistics and Data Science]{.details}
+[Undergraduate Teaching Assistant, Department of Statistics and Data Science, Northwestern University]{.details}
 
 Winter 2027
 

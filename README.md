@@ -1,12 +1,13 @@
 # jackmcniel.github.io
 
-My academic website: one page, built with [Quarto](https://quarto.org) and published free by GitHub Pages at <https://jackmcniel.github.io>.
+My academic website, built with [Quarto](https://quarto.org) and published free by GitHub Pages at <https://jackmcniel.github.io>.
 
 ## What's in here
 
 | File | What it does |
 | --- | --- |
-| `index.qmd` | All the text on the page, in Markdown. **You'll edit this most.** |
+| `index.qmd` | All the text on the main page, in Markdown. **You'll edit this most.** |
+| `cv.qmd` | Stand-in page for the CV link until the PDF is ready. |
 | `custom.scss` | How the site looks. Colors, fonts, sizes, and spacing are settings at the top. |
 | `images/` | Your photo, plus project images for the saved Research section. |
 | `_research-section.md` | The Research section, saved for later. Not on the site. |
@@ -35,6 +36,7 @@ Open `index.qmd`, change the words, and save. Some things you'll see in it:
 - `**bold**` makes bold text, and `[words](https://example.com)` makes a link.
 - For a link to another website, add `{target="_blank" rel="noopener"}` right after it so it opens in a new tab.
 - Lines starting with `:::` mark the start and end of a layout block. Edit what's between them and leave the `:::` lines alone.
+- Use a conference's short name, and add `.nowrap` and its full name to the link so the name and year stay on one line: `[MPA 2027](https://midwesternpsych.org/){.nowrap title="Midwestern Psychological Association" target="_blank" rel="noopener"}`.
 - A backslash (`\`) at the end of a line starts a new line.
 
 To add a news item, copy an existing one, including the blank line after the date and the spaces after the colon. Newest goes first. Keep it to one plain sentence; links are fine.
@@ -78,22 +80,19 @@ The Research section, with both projects, is saved in `_research-section.md`. Qu
 
 The project images are still in `images/` and will publish again with the section. They're placeholders, so replace them with your own: 3:2, sideways, 240 × 160 pixels or larger. Update the file names and the `fig-alt` descriptions in `_research-section.md`. Screen readers read those descriptions aloud.
 
-## Add a CV link later
+## Swap in your CV
 
-The site doesn't link to a CV right now. To add one:
+The "CV" link at the bottom of the left column goes to `cv.qmd`, a stand-in page that says the CV is in progress and asks search engines not to list it. When the PDF is ready:
 
 1. Create a folder called `files` and put your PDF in it as `cv.pdf`.
-2. In `_quarto.yml`, add this line under `resources:`, lined up with `- scroll-spy.js`:
+2. In `index.qmd`, change `[CV](cv.qmd)` to `[CV](files/cv.pdf)`. Leave the `{.contact-text}` after it alone.
+3. In `_quarto.yml`, delete the line `- cv.qmd` under `render:`, and add this line under `resources:`, lined up with `- scroll-spy.js`:
 
    ```yaml
        - files/cv.pdf
    ```
 
-3. In `index.qmd`, add this line just above the LinkedIn line:
-
-   ```markdown
-   [[]{.bi .bi-file-earmark-text aria-hidden="true"}](files/cv.pdf){aria-label="CV (PDF)" title="CV (PDF)"}
-   ```
+4. Delete `cv.qmd`.
 
 ## Publish your changes
 
@@ -109,10 +108,6 @@ git push
 If you prefer an app, GitHub Desktop does the same: choose File → Add Local Repository, pick this folder, then commit and push from there.
 
 GitHub rebuilds the site in a minute or two. The repository's **Actions** tab shows progress: a green check means it's live. A red X means the build failed and the old version is still up; click the run to see why.
-
-## TODO: placeholders to replace
-
-- [ ] The Nov 2026 Opportunities Fund news item in `index.qmd` ends with `[for my honors thesis]` in square brackets, which show on the page. Confirm the wording, then remove the brackets.
 
 ## Later: connect jackmcniel.com
 
