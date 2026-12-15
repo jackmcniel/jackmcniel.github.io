@@ -22,7 +22,8 @@ pagetitle: "Jack McNiel"
 </nav>
 
 ::: {.icon-links}
-[[]{.bi .bi-envelope aria-hidden="true"}](mailto:[redacted]){aria-label="Email" title="Email"}
+[jomcniel [at] gmail [dot] com]{.email}
+
 [[]{.bi .bi-linkedin aria-hidden="true"}](https://www.linkedin.com/in/jackmcniel/){aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"}
 :::
 

@@ -81,7 +81,7 @@ The site doesn't link to a CV right now. To add one:
        - files/cv.pdf
    ```
 
-3. In `index.qmd`, add this line between the email and LinkedIn lines:
+3. In `index.qmd`, add this line just above the LinkedIn line:
 
    ```markdown
    [[]{.bi .bi-file-earmark-text aria-hidden="true"}](files/cv.pdf){aria-label="CV (PDF)" title="CV (PDF)"}
