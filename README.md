@@ -9,7 +9,6 @@ My academic website: one page, built with [Quarto](https://quarto.org) and publi
 | `index.qmd` | All the text on the page, in Markdown. **You'll edit this most.** |
 | `custom.scss` | How the site looks. Colors, fonts, sizes, and spacing are settings at the top. |
 | `images/` | Your photo and the project images. |
-| `files/cv.pdf` | Your CV. |
 | `_quarto.yml` | Site-wide Quarto settings. |
 | `scroll-spy.js` | Highlights the link for the section you're reading. |
 | `.github/workflows/publish.yml` | Tells GitHub how to build and publish the site. |
@@ -37,15 +36,24 @@ Open `index.qmd`, change the words, and save. Some things you'll see in it:
 - Lines starting with `:::` mark the start and end of a layout block. Edit what's between them and leave the `:::` lines alone.
 - A backslash (`\`) at the end of a line starts a new line.
 
-To add a publication or job, copy an existing entry, including the blank line after the date and the four-space indent, and change the text:
+To add a news item, copy an existing one, including the blank line after the date and the spaces after the colon. Newest goes first. Keep it to one plain sentence; links are fine.
+
+```markdown
+Sep 2026
+
+:   Started my honors thesis with [Matthew Kay](https://www.mjskay.com){target="_blank" rel="noopener"}.
+```
+
+To add a job, do the same in the experience list. The organization goes on its own indented line:
 
 ```markdown
 2027
 
-:   **Title of the paper**\
-    First Author, [Jack McNiel]{.underline}, Last Author\
-    [Name of the venue]{.details}
+:   **Your role**\
+    [Organization]{.details}
 ```
+
+The Wipfli block (`same-employer`) shows how to list several roles under one organization.
 
 ## Add your photo and project images
 
@@ -62,9 +70,22 @@ To add a publication or job, copy an existing entry, including the blank line af
 3. In `index.qmd`, change the old file name to the new one, for example `images/headshot.svg` to `images/headshot.jpg`.
 4. For project images, also rewrite the `fig-alt` text to describe the picture. Screen readers read it aloud.
 
-## Update your CV
+## Add a CV link later
 
-Replace `files/cv.pdf` with your own PDF. Keep the same file name and the link keeps working.
+The site doesn't link to a CV right now. To add one:
+
+1. Create a folder called `files` and put your PDF in it as `cv.pdf`.
+2. In `_quarto.yml`, add this line under `resources:`, lined up with `- scroll-spy.js`:
+
+   ```yaml
+       - files/cv.pdf
+   ```
+
+3. In `index.qmd`, add this line between the email and LinkedIn lines:
+
+   ```markdown
+   [[]{.bi .bi-file-earmark-text aria-hidden="true"}](files/cv.pdf){aria-label="CV (PDF)" title="CV (PDF)"}
+   ```
 
 ## Publish your changes
 
@@ -81,18 +102,13 @@ If you prefer an app, GitHub Desktop does the same: choose File → Add Local Re
 
 GitHub rebuilds the site in a minute or two. The repository's **Actions** tab shows progress: a green check means it's live. A red X means the build failed and the old version is still up; click the run to see why.
 
-"Last updated" in the footer is automatic. It shows the date of your last commit that changed `index.qmd`.
-
 ## TODO: placeholders to replace
 
 Search `index.qmd` for `[` to find the bracketed ones. Square brackets are also used for links, so look for the phrases below.
 
 **Links**
 
-- [ ] Email: `EMAIL@example.com`
 - [ ] LinkedIn: `YOUR-HANDLE`
-- [ ] David Uttal's website: the `#` in `[David Uttal](#)`
-- [ ] Controller to Cognition PDF: the `#` in `[PDF](#)`
 
 **About**
 
@@ -101,23 +117,9 @@ Search `index.qmd` for `[` to find the bracketed ones. Square brackets are also 
 
 **Research**
 
-- [ ] Reddit project image: `images/project-reddit.svg`, plus its `fig-alt` text
+- [ ] Visualization Literacy in the Wild image: `images/project-reddit.svg`, plus its `fig-alt` text
 - [ ] Projecting the Public image: `images/project-projecting-the-public.svg`, plus its `fig-alt` text
-- [ ] Projecting the Public description: `[One or two sentences on the question and finding.]`
-- [ ] Projecting the Public publication: `[full title]`
-- [ ] Controller to Cognition: `[Year]`, `[full title]`, `[Authors, in order]`, and `[Venue]`
-
-**Experience**
-
-- [ ] Midwest Uncertainty Collective: `[Year]`
-- [ ] Spatial Thinking and Representations Lab: `[Year]`
-- [ ] Teaching Assistant: `[Years]`
-- [ ] Wipfli: `[Years]`
-- [ ] Redwood Literacy: `[Years]`, `[Role]`, and `[One line on the product you developed]`
-
-**Files**
-
-- [ ] Your CV: `files/cv.pdf`
+- [ ] News: three items, each with `[Mon YYYY]` (write dates like "Sep 2026") and `[News item]`
 
 ## Later: connect jackmcniel.com
 
