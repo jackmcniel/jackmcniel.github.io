@@ -59,11 +59,10 @@ To add a job, copy a whole block from the experience list, from `:::: {.group}` 
 
 If you have another role at the same organization, or another term of teaching, add its date and title inside the existing block instead. Newest goes first.
 
-## Add your photo
+## Change your photo
 
 1. Export it as a JPG, upright in a 4:5 shape, at 400 × 500 pixels or larger. That's twice its size on the page, so it looks sharp. Aim for under 300 KB. Other shapes work, but the edges get cropped.
-2. Save it in `images/` as `headshot.jpg`.
-3. In `index.qmd`, change `images/headshot.svg` to `images/headshot.jpg`.
+2. Save it in `images/` as `headshot.jpg`, replacing the old one.
 
 ## Bring back the Research section
 
@@ -113,7 +112,6 @@ GitHub rebuilds the site in a minute or two. The repository's **Actions** tab sh
 
 ## TODO: placeholders to replace
 
-- [ ] Your photo: `images/headshot.svg`
 - [ ] The Nov 2026 Opportunities Fund news item in `index.qmd` ends with `[for my honors thesis]` in square brackets, which show on the page. Confirm the wording, then remove the brackets.
 
 ## Later: connect jackmcniel.com

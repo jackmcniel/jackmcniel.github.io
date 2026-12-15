@@ -38,7 +38,7 @@ pagetitle: "Jack McNiel"
 
 ::::: {#about .section aria-label="About"}
 
-![](images/headshot.svg){.headshot fig-alt="Photo of Jack McNiel"}
+![](images/headshot.jpg){.headshot fig-alt="Photo of Jack McNiel"}
 
 :::: {.bio}
 I'm a senior at Northwestern University studying Statistics and Learning Sciences, with a certificate in Human-Computer Interaction.
