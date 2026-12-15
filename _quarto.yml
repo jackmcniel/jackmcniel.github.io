@@ -6,7 +6,6 @@ project:
   render:
     - index.qmd            # the only page (keeps README.md from becoming one)
   resources:               # files copied into the published site as they are
-    - files/cv.pdf
     - scroll-spy.js
 
 website:

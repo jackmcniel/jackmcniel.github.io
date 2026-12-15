@@ -18,18 +18,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    env:
-      TZ: America/Chicago  # so "Last updated" uses Chicago dates
     steps:
       - name: Get the site's files
         uses: actions/checkout@v7
-        with:
-          fetch-depth: 0  # full history, needed for the next step
-
-      # Files look brand new on GitHub's servers. Give index.qmd the date of its
-      # last commit so "Last updated" means the last time the page changed.
-      - name: Restore the page's last-modified date
-        run: touch -d "$(git log -1 --format=%cI -- index.qmd)" index.qmd
 
       - name: Install Quarto
         uses: quarto-dev/quarto-actions/setup@v2
