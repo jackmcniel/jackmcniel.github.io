@@ -43,39 +43,53 @@ $page-padding:    40px;    // space between the window's left edge and the left 
 $left-width:      220px;   // left column
 $content-width:   780px;   // widest the main column can get
 $column-gap:      64px;    // least space on either side of the main column
-$page-top:        64px;    // top of the window to the name and main content
+$column-gap-max:  240px;   // most space between the left column and the main column
+$page-top:        64px;    // top of the window to the main content
+$sidebar-top:     62px;    // top of the window to the name; lines its capitals up with the bio's
+$sidebar-min-height: 400px; // keeps the email address off the section links in short windows
 $name-gap:        32px;    // between the name and the section links
 $icons-bottom:    32px;    // space under the icons
 $content-bottom:  64px;    // space at the end of the page
 
 // ---- Page layout (phones and tablets) ----
+$photo-beside-bio: 700px;  // from this window width up, the photo sits beside the bio
+$phone-max:      575.98px; // up to this width, the phone-only rules at the end apply
 $mobile-padding: 20px;  // space at the left and right edges
 $mobile-top:     32px;  // space above the name, and above the main content
 $mobile-nav-top:    12px;  // between the name and the section links
-$mobile-nav-bottom: 8px;   // between the section links and the email address
+$mobile-nav-bottom: 10px;  // between the section links and the email address
 $mobile-nav-gap:    24px;  // between section links
 $mobile-nav-gap-narrow: 16px; // the same, on phones narrower than 360px
+$mobile-nav-row-gap: 4px;  // between rows of section links, if they wrap
+$mobile-nav-height: 44px;  // tappable height of each section link
+$phone-section-gap:   40px; // on phones, between sections
+$phone-section-inset: 32px; // on phones, between a section's divider and its heading
+$phone-date-gap:      2px;  // on phones, between a news date and its sentence
+$phone-news-gap:      20px; // on phones, between news items
 
 // ---- Spacing inside the page ----
 $section-gap:       64px;   // between sections
 $section-inset:     48px;   // between a section's divider and its heading
+$section-landing:   $page-top - $section-inset - 1px; // space left above a section's divider after its link
+                            // is clicked, so headings land as far down as the page starts
 $heading-gap:       16px;   // under a heading
 $block-gap:         24px;   // between list entries and organizations, and around projects
 $photo-gap:         32px;   // between the photo and the bio
-$nav-gap:           12px;   // between section links
+$nav-gap:           12px;   // between section links (part of their clickable area)
 $contact-gap:       4px;    // between the email address, the CV link, and the icons
 $icon-gap:          4px;    // between icons
 $icon-padding:      8px;    // clickable space around each icon
 $role-gap:          4px;    // between rows in the same group
 $project-text-gap:  4px;    // between a project's title, description, and details
 $dates-width:       104px;  // left column of the news, experience, and teaching lists
+$entry-max-width:   36em;   // longest line in those lists
 $skip-link-inset:   8px;    // around the "Skip to content" link
 $focus-gap:         3px;    // between a link and its keyboard focus outline
 
 // ---- Images ----
 $photo-width:      200px;  // your photo; height follows from the 4:5 shape
 $photo-corners:    4px;    // rounded corners on your photo
-$photo-nudge:      7px;    // lowers the photo to line up with the first line of text
+$photo-nudge:      9px;    // lowers the photo to line up with the first line of text
 $thumbnail-width:  120px;  // project images; height follows from the 3:2 shape
 $thumbnail-corners: 3px;   // rounded corners on project images
 
@@ -198,7 +212,6 @@ main {
   ul {
     display: flex;
     justify-content: center;
-    gap: $nav-gap;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -300,7 +313,33 @@ h2 {
   margin-top: $section-gap;
   padding-top: $section-inset;
   border-top: 1px solid $color-divider;
-  scroll-margin-top: 0; // the space above the heading is already inside the section
+  scroll-margin-top: $section-landing;
+}
+
+// The paragraph Quarto wraps around the photo.
+#about > p {
+  margin: 0;
+}
+
+// Beside the bio. Letters start a little below the top of their line, so nudge
+// the photo down to meet them.
+@media (min-width: $photo-beside-bio) {
+  #about {
+    display: grid;
+    grid-template-columns: $photo-width minmax(0, 1fr);
+    column-gap: $photo-gap;
+  }
+
+  .headshot {
+    margin-top: $photo-nudge;
+  }
+}
+
+// Above the bio.
+@media (max-width: ($photo-beside-bio - 0.02px)) {
+  .headshot {
+    margin-bottom: $block-gap;
+  }
 }
 
 .bio,
@@ -408,6 +447,10 @@ h2 {
   dd p {
     margin: 0;
   }
+
+  dd {
+    max-width: $entry-max-width;
+  }
 }
 
 .details {
@@ -443,27 +486,66 @@ h2 {
   }
 
   .section-nav {
-    margin: $mobile-nav-top 0 $mobile-nav-bottom;
+    // The links are taller than their text, so take that extra height off the
+    // space above and below.
+    $extra: 0.5 * ($mobile-nav-height - $size-nav * $line-text);
+    margin: ($mobile-nav-top - $extra) 0 ($mobile-nav-bottom - $extra);
 
     ul {
-      gap: $mobile-nav-gap;
+      flex-wrap: wrap;
+      gap: $mobile-nav-row-gap $mobile-nav-gap;
 
       @media (max-width: 359.98px) {
-        gap: $mobile-nav-gap-narrow;
+        column-gap: $mobile-nav-gap-narrow;
       }
+    }
+
+    a {
+      display: flex;
+      align-items: center;
+      min-height: $mobile-nav-height;
     }
   }
 
-  main {
+  #content {
     margin-top: $mobile-top;
-  }
-
-  .headshot {
-    margin-bottom: $block-gap;
   }
 
   #about {
     scroll-margin-top: $block-gap;
+  }
+}
+
+// =====================================================================
+// PHONES (narrower than 576px)
+// =====================================================================
+
+@media (max-width: $phone-max) {
+  .headshot {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  #news,
+  #experience,
+  #teaching,
+  #research {
+    margin-top: $phone-section-gap;
+    padding-top: $phone-section-inset;
+  }
+
+  // Each date goes above its news item, not beside it.
+  #news .entries dl {
+    display: block;
+
+    dt {
+      margin-bottom: $phone-date-gap;
+      font-size: $size-meta;
+    }
+
+    dd + dt {
+      margin-top: $phone-news-gap;
+    }
   }
 }
 
@@ -486,24 +568,34 @@ h2 {
     display: grid;
     grid-template-rows: auto 1fr auto;
     height: 100vh;
-    padding: $page-top 0 $icons-bottom;
+    min-height: $sidebar-min-height;
+    padding: $sidebar-top 0 $icons-bottom;
   }
 
+  // Each link is a row as wide as the column. The gap between rows is padding,
+  // so there's no dead space between links.
   .section-nav {
-    margin-top: $name-gap;
+    margin-top: $name-gap - 0.5 * $nav-gap;
 
     ul {
       flex-direction: column;
     }
+
+    a {
+      display: block;
+      padding: (0.5 * $nav-gap) 0;
+    }
   }
 
-  // Centered in the space to the right of the left column. The side padding
-  // keeps the two apart on narrower windows.
-  main {
+  // Centered in the space to the right of the left column, until the gap
+  // between the two reaches its maximum; from there it stays put. The side
+  // padding keeps the two apart on narrower windows.
+  #content {
+    $box-width: $content-width + 2 * $column-gap;
     box-sizing: border-box;
     width: 100%;
-    max-width: $content-width + 2 * $column-gap;
-    margin: 0 auto;
+    max-width: $box-width;
+    margin: 0 auto 0 clamp(0px, calc((100% - #{$box-width}) / 2), #{$column-gap-max - $column-gap});
     padding: $page-top $column-gap $content-bottom;
   }
 
@@ -514,15 +606,6 @@ h2 {
   }
 
   #about {
-    display: grid;
-    grid-template-columns: $photo-width minmax(0, 1fr);
-    column-gap: $photo-gap;
     scroll-margin-top: $page-top; // "About" returns to the very top
-  }
-
-  // Letters start a little below the top of their line, so nudge the photo
-  // down to meet them.
-  .headshot {
-    margin-top: $photo-nudge;
   }
 }
