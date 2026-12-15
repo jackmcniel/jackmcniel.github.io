@@ -18,7 +18,7 @@ $weight-semibold: 600;  // headings, titles, active section link
 $color-background:  #ffffff;  // page background
 $color-text:        #1a1a1a;  // main text and headings
 $color-paragraph:   #333333;  // long paragraphs
-$color-secondary:   #555555;  // dates, details, footer
+$color-secondary:   #555555;  // dates and details
 $color-accent:      #1f4e79;  // links, active section link, project status
 $color-divider:     #e3e3e3;  // thin horizontal lines
 $color-placeholder: #e9eef3;  // shows behind an image until it loads
@@ -26,13 +26,13 @@ $color-placeholder: #e9eef3;  // shows behind an image until it loads
 // ---- Text sizes ----
 $size-name:       36px;  // "Jack McNiel"
 $size-section:    28px;  // Research, Experience
-$size-subsection: 21px;  // Publications & presentations
+$size-subsection: 21px;  // News
 $size-project:    18px;  // project titles
 $size-paragraph:  18px;  // bio and intro paragraphs
 $size-nav:        17px;  // section links
 $size-text:       16px;  // list text and everything else
-$size-meta:       14px;  // collaborators, status, footer
-$size-icon:       20px;  // email, CV, GitHub, LinkedIn icons
+$size-meta:       14px;  // collaborators and status
+$size-icon:       20px;  // email and LinkedIn icons
 
 // ---- Line heights (multiples of the text size) ----
 $line-paragraph: 1.65;  // bio and intro paragraphs
@@ -40,15 +40,14 @@ $line-text:      1.5;   // everything else
 $line-heading:   1.25;  // name and headings
 
 // ---- Page layout (992px and wider) ----
-$page-width:      1200px;  // widest the two columns plus side padding can get
 $page-padding:    40px;    // space at the left and right edges
 $left-width:   220px;   // left column
 $content-width:   780px;   // widest the main column can get
 $column-gap:      64px;    // space between the two columns
-$name-top:        96px;    // top of the window to the name
-$content-top:     296px;   // top of the window to the section links and main content
+$page-top:        64px;    // top of the window to the name and main content
+$name-gap:        32px;    // between the name and the section links
 $icons-bottom:  32px;    // space under the icons
-$content-bottom:  64px;    // space under the footer
+$content-bottom:  64px;    // space at the end of the page
 
 // ---- Page layout (phones and tablets) ----
 $mobile-padding: 20px;  // space at the left and right edges
@@ -61,7 +60,8 @@ $heading-gap:       16px;   // under a heading
 $block-gap:         24px;   // around projects and between list entries
 $photo-gap:         32px;   // between the photo and the bio
 $nav-gap:           12px;   // between section links
-$dates-width:       104px;  // left column of the publication and experience lists
+$role-gap:          4px;    // between roles at the same organization
+$dates-width:       104px;  // left column of the news and experience lists
 
 // ---- Images ----
 $photo-width:      200px;  // your photo; height follows from the 4:5 shape
@@ -322,10 +322,10 @@ h2 {
 }
 
 // =====================================================================
-// PUBLICATION AND EXPERIENCE LISTS
+// NEWS AND EXPERIENCE LISTS
 // =====================================================================
 
-#publications > h3 {
+#news > h3 {
   margin: $section-inset 0 $heading-gap;
   font-size: $size-subsection;
   line-height: $line-heading;
@@ -352,19 +352,17 @@ h2 {
   color: $color-secondary;
 }
 
-// =====================================================================
-// FOOTER
-// =====================================================================
+// Several roles at one organization: its name sits above the roles, lined up
+// with them.
+.same-employer {
+  margin-bottom: $block-gap;
 
-footer {
-  margin-top: $section-gap;
-  padding-top: $block-gap;
-  border-top: 1px solid $color-divider;
-  color: $color-secondary;
-  font-size: $size-meta;
+  > p {
+    margin: 0 0 $role-gap $dates-width;
+  }
 
-  p {
-    margin: 0;
+  dl {
+    row-gap: $role-gap;
   }
 }
 
@@ -411,34 +409,37 @@ footer {
     display: grid;
     grid-template-columns: $left-width minmax(0, $content-width);
     column-gap: $column-gap;
-    max-width: $page-width;
-    margin: 0 auto;
-    padding: 0 $page-padding;
+    padding: 0 $page-padding; // starts at the left edge; spare width stays on the right
   }
 
-  // Three rows: the name, the section links, and the icons at the bottom.
+  // Three rows: the name, the section links (taking all spare height), and the
+  // icons at the bottom.
   .left-column {
     position: sticky;
     top: 0;
     display: grid;
-    grid-template-rows: ($content-top - $name-top) 1fr auto;
+    grid-template-rows: auto 1fr auto;
     height: 100vh;
-    padding: $name-top 0 $icons-bottom;
+    padding: $page-top 0 $icons-bottom;
   }
 
-  .section-nav ul {
-    flex-direction: column;
+  .section-nav {
+    margin-top: $name-gap;
+
+    ul {
+      flex-direction: column;
+    }
   }
 
   main {
-    padding: $content-top 0 $content-bottom;
+    padding: $page-top 0 $content-bottom;
   }
 
   #about {
     display: grid;
     grid-template-columns: $photo-width minmax(0, 1fr);
     column-gap: $photo-gap;
-    scroll-margin-top: $content-top; // "About" returns to the very top
+    scroll-margin-top: $page-top; // "About" returns to the very top
   }
 
   // Letters start a little below the top of their line, so nudge the photo

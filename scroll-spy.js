@@ -17,16 +17,20 @@
   function currentIndex() {
     if (clicked !== null) return clicked;
 
-    // At the very bottom the last section is current, however short it is.
-    const page = document.documentElement;
-    const atBottom =
-      window.scrollY > 0 &&
-      window.scrollY + window.innerHeight >= page.scrollHeight - 2;
-    if (atBottom) return sections.length - 1;
+    // At the very top the first section is current, even on a tall window that
+    // also shows the next one.
+    if (window.scrollY <= 0) return 0;
 
-    // Otherwise it's the last section that starts above a line 40% of the way
-    // down the window.
-    const line = window.innerHeight * 0.4;
+    // At the very bottom the last section is current, however short it is.
+    const maxScroll =
+      document.documentElement.scrollHeight - window.innerHeight;
+    if (window.scrollY >= maxScroll - 2) return sections.length - 1;
+
+    // Otherwise it's the last section that starts above an invisible line. The
+    // line sits 25% of the way down the window at the top of the page and
+    // slides to 60% at the bottom, because later sections can't scroll as high.
+    const progress = window.scrollY / maxScroll;
+    const line = window.innerHeight * (0.25 + 0.35 * progress);
     let index = 0;
     sections.forEach((section, i) => {
       if (section.getBoundingClientRect().top <= line) index = i;
