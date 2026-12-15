@@ -1,0 +1,449 @@
+/*-- scss:defaults --*/
+
+// =====================================================================
+// SETTINGS: change the look of the whole site here.
+// The rules further down only use these names, so you rarely need to
+// edit anything below this block.
+// =====================================================================
+
+// ---- Fonts ----
+// If you change a font, change its name in the Google Fonts address too.
+$google-fonts: "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap";
+$font-text:    "Source Sans 3", "Helvetica Neue", Arial, sans-serif; // everything except headings
+$font-heading: "Source Serif 4", Georgia, serif;                     // name and section headings
+$weight-normal:   400;  // regular text
+$weight-semibold: 600;  // headings, titles, active section link
+
+// ---- Colors ----
+$color-background:  #ffffff;  // page background
+$color-text:        #1a1a1a;  // main text and headings
+$color-paragraph:   #333333;  // long paragraphs
+$color-secondary:   #555555;  // dates, details, footer
+$color-accent:      #1f4e79;  // links, active section link, project status
+$color-divider:     #e3e3e3;  // thin horizontal lines
+$color-placeholder: #e9eef3;  // shows behind an image until it loads
+
+// ---- Text sizes ----
+$size-name:       36px;  // "Jack McNiel"
+$size-section:    28px;  // Research, Experience
+$size-subsection: 21px;  // Publications & presentations
+$size-project:    18px;  // project titles
+$size-paragraph:  18px;  // bio and intro paragraphs
+$size-nav:        17px;  // section links
+$size-text:       16px;  // list text and everything else
+$size-meta:       14px;  // collaborators, status, footer
+$size-icon:       20px;  // email, CV, GitHub, LinkedIn icons
+
+// ---- Line heights (multiples of the text size) ----
+$line-paragraph: 1.65;  // bio and intro paragraphs
+$line-text:      1.5;   // everything else
+$line-heading:   1.25;  // name and headings
+
+// ---- Page layout (992px and wider) ----
+$page-width:      1200px;  // widest the two columns plus side padding can get
+$page-padding:    40px;    // space at the left and right edges
+$left-width:   220px;   // left column
+$content-width:   780px;   // widest the main column can get
+$column-gap:      64px;    // space between the two columns
+$name-top:        96px;    // top of the window to the name
+$content-top:     296px;   // top of the window to the section links and main content
+$icons-bottom:  32px;    // space under the icons
+$content-bottom:  64px;    // space under the footer
+
+// ---- Page layout (phones and tablets) ----
+$mobile-padding: 20px;  // space at the left and right edges
+$mobile-top:     32px;  // space above the name, and above the main content
+
+// ---- Spacing inside the page ----
+$section-gap:       64px;   // between sections
+$section-inset:     48px;   // between a section's divider and its heading
+$heading-gap:       16px;   // under a heading
+$block-gap:         24px;   // around projects and between list entries
+$photo-gap:         32px;   // between the photo and the bio
+$nav-gap:           12px;   // between section links
+$dates-width:       104px;  // left column of the publication and experience lists
+
+// ---- Images ----
+$photo-width:      200px;  // your photo; height follows from the 4:5 shape
+$photo-corners:    4px;    // rounded corners on your photo
+$thumbnail-width:  120px;  // project images; height follows from the 3:2 shape
+$thumbnail-corners: 3px;   // rounded corners on project images
+
+// ---- Pass the settings above to Bootstrap, the toolkit Quarto uses ----
+$font-size-root:         16px;
+$font-family-sans-serif: $font-text;
+$headings-font-family:   $font-heading;
+$headings-font-weight:   $weight-semibold;
+$headings-color:         $color-text;
+$body-bg:                $color-background;
+$body-color:             $color-text;
+$link-color:             $color-accent;
+$border-color:           $color-divider;
+
+/*-- scss:rules --*/
+
+@import url($google-fonts);
+
+// =====================================================================
+// BASICS
+// =====================================================================
+
+// Glide to a section when its link is clicked, unless the visitor has
+// asked their device to reduce motion.
+html {
+  scroll-behavior: auto;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: $font-text;
+  font-size: $size-text;
+  font-weight: $weight-normal;
+  line-height: $line-text;
+}
+
+strong {
+  font-weight: $weight-semibold;
+}
+
+// Quarto fades smaller headings slightly; show them at full strength.
+h3 {
+  opacity: 1;
+}
+
+a:focus-visible {
+  outline: 2px solid $color-accent;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+// Quarto adds an empty title area to every page; this site doesn't use it.
+#title-block-header {
+  display: none;
+}
+
+// Hidden until someone reaches it with the Tab key.
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  padding: 8px 16px;
+  background: $color-background;
+
+  &:not(:focus) {
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+main {
+  margin: 0;
+
+  // The skip link moves keyboard focus here; the whole area needs no outline.
+  &:focus {
+    outline: none;
+  }
+}
+
+// =====================================================================
+// LEFT COLUMN (a centered header on phones and tablets)
+// =====================================================================
+
+.left-column {
+  text-align: center;
+
+  h1 {
+    margin: 0;
+    font-size: $size-name;
+    line-height: $line-heading;
+    white-space: nowrap;
+  }
+
+  h1 a {
+    color: inherit;
+    font-weight: inherit;
+    text-decoration: none;
+  }
+}
+
+.section-nav {
+  ul {
+    display: flex;
+    justify-content: center;
+    gap: $nav-gap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: $color-text;
+    font-size: $size-nav;
+    text-decoration: none;
+
+    &:hover {
+      color: $color-accent;
+    }
+
+    // scroll-spy.js adds aria-current to the section in view.
+    &[aria-current] {
+      color: $color-accent;
+      font-weight: $weight-semibold;
+    }
+  }
+}
+
+.icon-links {
+  p {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin: 0;
+  }
+
+  a {
+    display: flex;
+    padding: 8px;
+    color: $color-secondary;
+    font-size: $size-icon;
+    line-height: 1;
+    text-decoration: none;
+
+    &:hover {
+      color: $color-accent;
+    }
+  }
+}
+
+// =====================================================================
+// SECTIONS
+// =====================================================================
+
+h2 {
+  margin: 0 0 $heading-gap;
+  padding: 0;
+  border: 0;
+  font-size: $size-section;
+  line-height: $line-heading;
+}
+
+#research,
+#experience {
+  margin-top: $section-gap;
+  padding-top: $section-inset;
+  border-top: 1px solid $color-divider;
+  scroll-margin-top: 0; // the space above the heading is already inside the section
+}
+
+.bio,
+.intro {
+  color: $color-paragraph;
+  font-size: $size-paragraph;
+  line-height: $line-paragraph;
+
+  p {
+    margin: 0 0 1em;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.headshot {
+  display: block;
+  width: $photo-width;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: $photo-corners;
+  background: $color-placeholder;
+}
+
+// =====================================================================
+// PROJECTS
+// =====================================================================
+
+.project {
+  display: grid;
+  grid-template-columns: $thumbnail-width minmax(0, 1fr);
+  gap: $block-gap;
+  margin: 0;
+  padding: $block-gap 0;
+  border-bottom: 1px solid $color-divider;
+
+  h3 {
+    margin: 0 0 4px;
+    font-family: $font-text;
+    font-size: $size-project;
+    line-height: $line-heading;
+  }
+
+  p {
+    margin: 0 0 4px;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// The first project also gets a line above it.
+.intro + .project {
+  margin-top: $block-gap;
+  border-top: 1px solid $color-divider;
+}
+
+.thumbnail {
+  display: block;
+  width: $thumbnail-width;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: $thumbnail-corners;
+  background: $color-placeholder;
+}
+
+.meta {
+  color: $color-secondary;
+  font-size: $size-meta;
+}
+
+.status {
+  color: $color-accent;
+}
+
+// =====================================================================
+// PUBLICATION AND EXPERIENCE LISTS
+// =====================================================================
+
+#publications > h3 {
+  margin: $section-inset 0 $heading-gap;
+  font-size: $size-subsection;
+  line-height: $line-heading;
+}
+
+.entries dl {
+  display: grid;
+  grid-template-columns: $dates-width minmax(0, 1fr);
+  row-gap: $block-gap;
+  margin: 0;
+
+  dt {
+    color: $color-secondary;
+    font-weight: $weight-normal;
+  }
+
+  dd,
+  dd p {
+    margin: 0;
+  }
+}
+
+.details {
+  color: $color-secondary;
+}
+
+// =====================================================================
+// FOOTER
+// =====================================================================
+
+footer {
+  margin-top: $section-gap;
+  padding-top: $block-gap;
+  border-top: 1px solid $color-divider;
+  color: $color-secondary;
+  font-size: $size-meta;
+
+  p {
+    margin: 0;
+  }
+}
+
+// =====================================================================
+// PHONES AND TABLETS (narrower than 992px)
+// =====================================================================
+
+// "#quarto-content >" is there to outrank padding that Quarto adds itself.
+
+@media (max-width: 991.98px) {
+  #quarto-content > .site {
+    max-width: $content-width + 2 * $mobile-padding;
+    margin: 0 auto;
+    padding: $mobile-top $mobile-padding $content-bottom;
+  }
+
+  .section-nav {
+    margin: 12px 0 8px;
+
+    ul {
+      gap: 24px;
+    }
+  }
+
+  main {
+    margin-top: $mobile-top;
+  }
+
+  .headshot {
+    margin-bottom: $block-gap;
+  }
+
+  #about {
+    scroll-margin-top: $block-gap;
+  }
+}
+
+// =====================================================================
+// DESKTOP (992px and wider)
+// =====================================================================
+
+@media (min-width: 992px) {
+  #quarto-content > .site {
+    display: grid;
+    grid-template-columns: $left-width minmax(0, $content-width);
+    column-gap: $column-gap;
+    max-width: $page-width;
+    margin: 0 auto;
+    padding: 0 $page-padding;
+  }
+
+  // Three rows: the name, the section links, and the icons at the bottom.
+  .left-column {
+    position: sticky;
+    top: 0;
+    display: grid;
+    grid-template-rows: ($content-top - $name-top) 1fr auto;
+    height: 100vh;
+    padding: $name-top 0 $icons-bottom;
+  }
+
+  .section-nav ul {
+    flex-direction: column;
+  }
+
+  main {
+    padding: $content-top 0 $content-bottom;
+  }
+
+  #about {
+    display: grid;
+    grid-template-columns: $photo-width minmax(0, 1fr);
+    column-gap: $photo-gap;
+    scroll-margin-top: $content-top; // "About" returns to the very top
+  }
+
+  // Letters start a little below the top of their line, so nudge the photo
+  // down to meet them.
+  .headshot {
+    margin-top: 7px;
+  }
+}

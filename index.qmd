@@ -1,0 +1,143 @@
+---
+pagetitle: "Jack McNiel"
+date-modified: last-modified
+date-format: "MMMM D, YYYY"
+---
+
+<!-- ============ LEFT COLUMN: name, section links, icons ============ -->
+
+:::::::: {.site}
+
+<header class="left-column">
+
+<!-- Keep the skip link right above your name: Quarto moves an h1 that comes
+     first in its container into the main column. -->
+<a class="skip-link" href="#content">Skip to content</a>
+<h1><a href="#top">Jack McNiel</a></h1>
+
+<nav class="section-nav" aria-label="Page sections">
+
+- [About](#about)
+- [Research](#research)
+- [Experience](#experience)
+
+</nav>
+
+::: {.icon-links}
+[[]{.bi .bi-envelope aria-hidden="true"}](mailto:EMAIL@example.com){aria-label="Email" title="Email"}
+[[]{.bi .bi-file-earmark-text aria-hidden="true"}](files/cv.pdf){aria-label="CV (PDF)" title="CV (PDF)"}
+[[]{.bi .bi-github aria-hidden="true"}](https://github.com/jackmcniel){aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"}
+[[]{.bi .bi-linkedin aria-hidden="true"}](https://www.linkedin.com/in/YOUR-HANDLE){aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"}
+:::
+
+</header>
+
+<main id="content" tabindex="-1">
+
+:::::: {.sections}
+
+<!-- ============ ABOUT ============ -->
+
+::::: {#about .section aria-label="About"}
+
+![](images/headshot.svg){.headshot fig-alt="Photo of Jack McNiel"}
+
+:::: {.bio}
+I'm a senior at Northwestern University studying Statistics and Learning Sciences, with a certificate in Human-Computer Interaction.
+
+I study how people learn to read, question, and work with data outside formal classrooms. I work with [Matthew Kay](https://www.mjskay.com){target="_blank" rel="noopener"} in the Midwest Uncertainty Collective and [David Uttal](#) in the Spatial Thinking and Representations Lab. [One line on PhD plans.]
+::::
+
+:::::
+
+<!-- ============ RESEARCH ============ -->
+
+## Research {#research}
+
+::: {.intro}
+Most of my work asks how people learn with and from data outside formal education. I combine qualitative fieldwork with surveys and standardized assessments.
+:::
+
+::: {.project}
+![](images/project-reddit.svg){.thumbnail fig-alt="Placeholder image for Visualization literacy in Reddit communities"}
+
+### Visualization literacy in Reddit communities
+
+A digital ethnography of r/dataisbeautiful and r/dataisugly, and a survey measuring visualization literacy and critical evaluation.
+
+[Jolie Matthews, Matthew Kay · [Honors thesis, 2026–27]{.status}]{.meta}
+:::
+
+::: {.project}
+![](images/project-projecting-the-public.svg){.thumbnail fig-alt="Placeholder image for Projecting the Public"}
+
+### Projecting the Public
+
+[One or two sentences on the question and finding.]
+
+[Mandi Cai, Erik Nisbet, Matthew Kay · [Under review, IEEE TVCG]{.status}]{.meta}
+:::
+
+### Publications & presentations {#publications}
+
+<!-- In the lists below, the first line is the left column and the indented
+     lines after ":" are the right column. A backslash ends a line. -->
+
+::: {.entries}
+2026
+
+:   **Projecting the Public [full title]**\
+    Mandi Cai, [Jack McNiel]{.underline}, Erik Nisbet, Matthew Kay\
+    [Under review, IEEE TVCG]{.details}
+
+[Year]
+
+:   **Controller to Cognition [full title]**\
+    [Authors, in order]\
+    [Poster, [Venue] · [PDF](#)]{.details}
+:::
+
+<!-- ============ EXPERIENCE ============ -->
+
+## Experience {#experience}
+
+::: {.entries}
+[Year]–now
+
+:   **Undergraduate Researcher, Midwest Uncertainty Collective**\
+    [Northwestern University · with Matthew Kay]{.details}
+
+[Year]–now
+
+:   **Undergraduate Researcher, Spatial Thinking and Representations Lab**\
+    [Northwestern University · with David Uttal]{.details}
+
+[Years]
+
+:   **Undergraduate Teaching Assistant, Statistics and Data Science**\
+    [Northwestern University · STAT 202 and STAT 302, four quarters]{.details}
+
+[Years]
+
+:   **Data & Analytics Consultant Intern, Wipfli**\
+    [Chicago · product development consulting]{.details}
+
+[Years]
+
+:   **[Role], Redwood Literacy**\
+    [[One line on the product you developed]]{.details}
+:::
+
+::::::
+
+<!-- ============ FOOTER ============ -->
+
+<footer>
+
+Last updated {{< meta date-modified >}}
+
+</footer>
+
+</main>
+
+::::::::
