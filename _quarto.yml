@@ -34,12 +34,9 @@ format:
     toc: false
     email-obfuscation: none
 
-    # Quarto extras this site doesn't use
-    anchor-sections: false
-    code-copy: false
-    citations-hover: false
-    footnotes-hover: false
-    crossrefs-hover: false
+    # Leaves out Quarto extras this site doesn't use: code highlighting, copy
+    # buttons, section anchors, and pop-up notes and citations.
+    minimal: true
 
     include-in-header:
       text: |

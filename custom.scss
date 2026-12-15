@@ -50,7 +50,7 @@ $page-top:        64px;    // top of the window to the main content
 $sidebar-top:     61px;    // top of the window to the name; lines its capitals up with the bio's
 $sidebar-min-height: 400px; // keeps the email address off the section links in short windows
 $name-gap:        32px;    // between the name and the section links
-$icons-bottom:    32px;    // space under the icons
+$icons-bottom:    33px;    // space under the icons
 $content-bottom:  64px;    // space at the end of the page
 
 // ---- Page layout (phones and tablets) ----
@@ -248,12 +248,15 @@ main {
     display: flex;
     padding: $icon-padding;
     color: $color-secondary;
-    font-size: $size-icon;
-    line-height: 1;
 
     &:hover {
       color: $color-accent;
     }
+  }
+
+  svg {
+    width: $size-icon;
+    height: $size-icon;
   }
 }
 
