@@ -43,8 +43,8 @@ $line-heading:   1.25;  // name and headings
 // ---- Page layout (992px and wider) ----
 $page-padding:    40px;    // space between the window's left edge and the left column
 $left-width:      220px;   // left column
-$content-width:   780px;   // widest the main column can get
-$column-gap:      64px;    // least space on either side of the main column
+$content-width:   1200px;  // widest the main column can get
+$column-gap:      64px;    // space on either side of the main column
 $column-gap-max:  240px;   // most space between the left column and the main column
 $page-top:        64px;    // top of the window to the main content
 $sidebar-top:     61px;    // top of the window to the name; lines its capitals up with the bio's
@@ -56,6 +56,8 @@ $content-bottom:  64px;    // space at the end of the page
 // ---- Page layout (phones and tablets) ----
 $photo-beside-bio: 700px;  // from this window width up, the photo sits beside the bio
 $phone-max:      575.98px; // up to this width, the phone-only rules at the end apply
+$tablet-content-width: 780px; // widest the content can get
+$tablet-entry-width:   36em;  // longest line in the news list
 $mobile-padding: 20px;  // space at the left and right edges
 $mobile-top:     32px;  // space above the name, and above the main content
 $mobile-nav-top:    12px;  // between the name and the page links
@@ -71,6 +73,7 @@ $phone-news-gap:      20px; // on phones, between news items
 $section-gap:       64px;   // between sections
 $section-inset:     48px;   // between a section's divider and its heading
 $heading-gap:       16px;   // under a heading
+$bio-max-width:     38em;   // longest line in the bio, about 90 characters
 $block-gap:         24px;   // between list entries and organizations, and around projects
 $photo-gap:         32px;   // between the photo and the bio
 $nav-gap:           12px;   // between page links (part of their clickable area)
@@ -80,7 +83,6 @@ $icon-padding:      8px;    // clickable space around each icon
 $role-gap:          4px;    // between rows in the same group
 $project-text-gap:  4px;    // between a project's title, description, and details
 $dates-width:       104px;  // date column of the news and experience lists
-$entry-max-width:   36em;   // longest line in those lists
 $skip-link-inset:   8px;    // around the "Skip to content" link
 $focus-gap:         3px;    // between a link and its keyboard focus outline
 
@@ -327,6 +329,10 @@ section + section {
   }
 }
 
+.bio p {
+  max-width: $bio-max-width;
+}
+
 .headshot {
   display: block;
   width: $photo-width;
@@ -419,7 +425,6 @@ section + section {
   }
 
   dd {
-    max-width: $entry-max-width;
     text-wrap: pretty;
   }
 
@@ -460,7 +465,7 @@ section + section {
 
 @media (max-width: 991.98px) {
   #quarto-content > .site {
-    max-width: $content-width + 2 * $mobile-padding;
+    max-width: $tablet-content-width + 2 * $mobile-padding;
     margin: 0 auto;
     padding: $mobile-top $mobile-padding $content-bottom;
   }
@@ -495,6 +500,10 @@ section + section {
 
   #content {
     margin-top: $mobile-top;
+  }
+
+  .entries dd {
+    max-width: $tablet-entry-width;
   }
 }
 
@@ -566,9 +575,9 @@ section + section {
     }
   }
 
-  // Centered in the space to the right of the left column, until the gap
-  // between the two reaches its maximum; from there it stays put. The side
-  // padding keeps the two apart on narrower windows.
+  // Fills the space to the right of the left column. Once it's as wide as it
+  // can get, it sits in the middle of that space, until the gap between it and
+  // the left column reaches its maximum; from there it stays put.
   #content {
     $box-width: $content-width + 2 * $column-gap;
     box-sizing: border-box;
