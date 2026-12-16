@@ -9,12 +9,16 @@ include-in-header:
 <!-- Stand-in page until the CV is ready. The README says how to swap in the
      PDF and delete this file. -->
 
-<main class="simple-page">
+:::::::: {.site}
 
-<h1><a href="index.html">Jack McNiel</a></h1>
+{{< include _sidebar.qmd >}}
+
+<main id="content" tabindex="-1">
 
 CV work in progress :-)
 
 [Back to home](index.qmd)
 
 </main>
+
+::::::::

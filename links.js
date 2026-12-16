@@ -1,6 +1,6 @@
 // Two small helpers for links.
 
-// Email: index.qmd stores the two halves of the address separately, so spam
+// Email: _sidebar.qmd stores the two halves of the address separately, so spam
 // bots reading the page never see it whole. This turns the text into a link
 // that puts the halves together only when clicked. Without JavaScript it
 // stays plain, readable text.

@@ -13,30 +13,30 @@ $font-text:    "Source Sans 3", "Helvetica Neue", Arial, sans-serif; // everythi
 $font-heading: "Source Serif 4", Georgia, serif;                     // name and section headings
 $weight-normal:   400;  // regular text
 $weight-link:     500;  // links in the bio and news
-$weight-semibold: 600;  // headings, titles, active section link
+$weight-semibold: 600;  // headings, titles, current page link
 
 // ---- Colors ----
 $color-background:  #ffffff;  // page background
-$color-text:        #1a1a1a;  // name, headings, role titles, and section links
+$color-text:        #1a1a1a;  // name, headings, role titles, and page links
 $color-paragraph:   #333333;  // sentences: the bio, news, and other running text
 $color-secondary:   #555555;  // dates and details
-$color-accent:      #1f4e79;  // links, active section link, project status
+$color-accent:      #1f4e79;  // links, current page link, project status
 $color-divider:     #e3e3e3;  // thin horizontal lines
 $color-placeholder: #e9eef3;  // shows behind an image until it loads
 
 // ---- Text sizes ----
 $size-name:       36px;  // "Jack McNiel"
-$size-section:    28px;  // News, Professional Experience, Teaching
+$size-section:    28px;  // section headings, such as News
 $size-project:    18px;  // project titles
 $size-paragraph:  18px;  // bio and intro paragraphs
-$size-nav:        16px;  // section links
+$size-nav:        16px;  // page links in the left column
 $size-text:       16px;  // list text and everything else
 $size-meta:       14px;  // collaborators, status, email address, CV link
 $size-icon:       20px;  // LinkedIn icon
 
 // ---- Line heights (plain numbers are multiples of the text size) ----
 $line-paragraph: 30px;  // bio and intro paragraphs
-$line-nav:       24px;  // section links
+$line-nav:       24px;  // page links in the left column
 $line-text:      1.5;   // everything else
 $line-heading:   1.25;  // name and headings
 
@@ -48,8 +48,8 @@ $column-gap:      64px;    // least space on either side of the main column
 $column-gap-max:  240px;   // most space between the left column and the main column
 $page-top:        64px;    // top of the window to the main content
 $sidebar-top:     61px;    // top of the window to the name; lines its capitals up with the bio's
-$sidebar-min-height: 400px; // keeps the email address off the section links in short windows
-$name-gap:        32px;    // between the name and the section links
+$sidebar-min-height: 400px; // keeps the email address off the page links in short windows
+$name-gap:        32px;    // between the name and the page links
 $icons-bottom:    33px;    // space under the icons
 $content-bottom:  64px;    // space at the end of the page
 
@@ -58,12 +58,10 @@ $photo-beside-bio: 700px;  // from this window width up, the photo sits beside t
 $phone-max:      575.98px; // up to this width, the phone-only rules at the end apply
 $mobile-padding: 20px;  // space at the left and right edges
 $mobile-top:     32px;  // space above the name, and above the main content
-$mobile-nav-top:    12px;  // between the name and the section links
-$mobile-nav-bottom: 10px;  // between the section links and the email address
-$mobile-nav-gap:    24px;  // between section links
-$mobile-nav-gap-narrow: 16px; // the same, on phones narrower than 360px
-$mobile-nav-row-gap: 4px;  // between rows of section links, if they wrap
-$mobile-nav-height: 44px;  // tappable height of each section link
+$mobile-nav-top:    12px;  // between the name and the page links
+$mobile-nav-bottom: 10px;  // between the page links and the email address
+$mobile-nav-gap:    24px;  // between page links
+$mobile-nav-height: 44px;  // tappable height of each page link
 $phone-section-gap:   40px; // on phones, between sections
 $phone-section-inset: 32px; // on phones, between a section's divider and its heading
 $phone-date-gap:      2px;  // on phones, between a news date and its sentence
@@ -72,18 +70,16 @@ $phone-news-gap:      20px; // on phones, between news items
 // ---- Spacing inside the page ----
 $section-gap:       64px;   // between sections
 $section-inset:     48px;   // between a section's divider and its heading
-$section-landing:   $page-top - $section-inset - 1px; // space left above a section's divider after its link
-                            // is clicked, so headings land as far down as the page starts
 $heading-gap:       16px;   // under a heading
 $block-gap:         24px;   // between list entries and organizations, and around projects
 $photo-gap:         32px;   // between the photo and the bio
-$nav-gap:           12px;   // between section links (part of their clickable area)
+$nav-gap:           12px;   // between page links (part of their clickable area)
 $contact-gap:       4px;    // between the email address, the CV link, and the icons
 $icon-gap:          4px;    // between icons
 $icon-padding:      8px;    // clickable space around each icon
 $role-gap:          4px;    // between rows in the same group
 $project-text-gap:  4px;    // between a project's title, description, and details
-$dates-width:       104px;  // left column of the news, experience, and teaching lists
+$dates-width:       104px;  // date column of the news and experience lists
 $entry-max-width:   36em;   // longest line in those lists
 $skip-link-inset:   8px;    // around the "Skip to content" link
 $focus-gap:         3px;    // between a link and its keyboard focus outline
@@ -114,14 +110,10 @@ $border-color:           $color-divider;
 // BASICS
 // =====================================================================
 
-// Glide to a section when its link is clicked, unless the visitor has
-// asked their device to reduce motion.
+// Always leaves room for the scroll bar, so nothing shifts sideways when you
+// go from a page that scrolls to one that doesn't.
 html {
-  scroll-behavior: auto;
-
-  @media (prefers-reduced-motion: no-preference) {
-    scroll-behavior: smooth;
-  }
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -183,6 +175,7 @@ a {
 
 main {
   margin: 0;
+  color: $color-paragraph;
 
   // The skip link moves keyboard focus here; the whole area needs no outline.
   &:focus {
@@ -210,7 +203,7 @@ main {
   }
 }
 
-.section-nav {
+.site-nav {
   ul {
     display: flex;
     justify-content: center;
@@ -228,8 +221,8 @@ main {
       color: $color-accent;
     }
 
-    // scroll-spy.js adds aria-current to the section in view.
-    &[aria-current] {
+    // Each page marks its own link; see the top of index.qmd.
+    &[aria-current="page"] {
       color: $color-accent;
       font-weight: $weight-semibold;
     }
@@ -275,32 +268,6 @@ main {
 }
 
 // =====================================================================
-// SIMPLE PAGES (cv.qmd and 404.qmd): a few centered lines, no left column
-// =====================================================================
-
-// "#quarto-content >" is there to outrank padding that Quarto adds itself.
-#quarto-content > .simple-page {
-  padding: $page-top $mobile-padding;
-  color: $color-paragraph;
-  text-align: center;
-
-  h1 {
-    margin: 0 0 $heading-gap;
-    font-size: $size-name;
-    line-height: $line-heading;
-  }
-
-  h1 a {
-    color: inherit;
-    font-weight: inherit;
-  }
-
-  p {
-    margin: 0 0 $heading-gap;
-  }
-}
-
-// =====================================================================
 // SECTIONS
 // =====================================================================
 
@@ -312,14 +279,11 @@ h2 {
   line-height: $line-heading;
 }
 
-#news,
-#experience,
-#teaching,
-#research {
+// Every section after the first on a page starts with a divider.
+section + section {
   margin-top: $section-gap;
   padding-top: $section-inset;
   border-top: 1px solid $color-divider;
-  scroll-margin-top: $section-landing;
 }
 
 // The paragraph Quarto wraps around the photo.
@@ -350,7 +314,6 @@ h2 {
 
 .bio,
 .intro {
-  color: $color-paragraph;
   font-size: $size-paragraph;
   line-height: $line-paragraph;
 
@@ -402,7 +365,6 @@ h2 {
 
   p {
     margin: 0 0 $project-text-gap;
-    color: $color-paragraph;
   }
 
   p:last-child {
@@ -436,7 +398,7 @@ h2 {
 }
 
 // =====================================================================
-// NEWS, EXPERIENCE, AND TEACHING LISTS
+// LISTS WITH DATES (news and experience)
 // =====================================================================
 
 .entries dl {
@@ -458,7 +420,6 @@ h2 {
 
   dd {
     max-width: $entry-max-width;
-    color: $color-paragraph;
     text-wrap: pretty;
   }
 
@@ -504,34 +465,36 @@ h2 {
     padding: $mobile-top $mobile-padding $content-bottom;
   }
 
-  .section-nav {
+  .site-nav {
     // The links are taller than their text, so take that extra height off the
     // space above and below.
     $extra: 0.5 * ($mobile-nav-height - $line-nav);
     margin: ($mobile-nav-top - $extra) 0 ($mobile-nav-bottom - $extra);
 
     ul {
-      flex-wrap: wrap;
-      gap: $mobile-nav-row-gap $mobile-nav-gap;
-
-      @media (max-width: 359.98px) {
-        column-gap: $mobile-nav-gap-narrow;
-      }
+      gap: $mobile-nav-gap;
     }
 
     a {
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      justify-content: center;
       min-height: $mobile-nav-height;
+    }
+
+    // The current page's link is bolder, so wider. An invisible bold copy keeps
+    // every link that wide, so the links don't shift from page to page.
+    a::after {
+      content: attr(data-text);
+      height: 0;
+      overflow: hidden;
+      font-weight: $weight-semibold;
+      visibility: hidden;
     }
   }
 
   #content {
     margin-top: $mobile-top;
-  }
-
-  #about {
-    scroll-margin-top: $block-gap;
   }
 }
 
@@ -545,10 +508,7 @@ h2 {
     margin-left: auto;
   }
 
-  #news,
-  #experience,
-  #teaching,
-  #research {
+  section + section {
     margin-top: $phone-section-gap;
     padding-top: $phone-section-inset;
   }
@@ -579,7 +539,7 @@ h2 {
     padding: 0 0 0 $page-padding;
   }
 
-  // Three rows: the name, the section links (taking all spare height), and the
+  // Three rows: the name, the page links (taking all spare height), and the
   // icons at the bottom.
   .left-column {
     position: sticky;
@@ -593,7 +553,7 @@ h2 {
 
   // Each link is a row as wide as the column. The gap between rows is padding,
   // so there's no dead space between links.
-  .section-nav {
+  .site-nav {
     margin-top: $name-gap - 0.5 * $nav-gap;
 
     ul {
@@ -616,15 +576,5 @@ h2 {
     max-width: $box-width;
     margin: 0 auto 0 clamp(0px, calc((100% - #{$box-width}) / 2), #{$column-gap-max - $column-gap});
     padding: $page-top $column-gap $content-bottom;
-  }
-
-  // Teaching is short, so the page would end before its heading could reach the
-  // top of the window. This makes room, so its link works like the others.
-  #teaching {
-    min-height: calc(100vh - #{$content-bottom});
-  }
-
-  #about {
-    scroll-margin-top: $page-top; // "About" returns to the very top
   }
 }

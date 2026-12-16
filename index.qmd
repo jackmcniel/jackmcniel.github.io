@@ -1,37 +1,11 @@
 ---
 pagetitle: "Jack McNiel"
+current-about: page      # highlights "About" in the left column
 ---
-
-<!-- ============ LEFT COLUMN: name, section links, icons ============ -->
 
 :::::::: {.site}
 
-<header class="left-column">
-
-<!-- Keep the skip link right above your name: Quarto moves an h1 that comes
-     first in its container into the main column. -->
-<a class="skip-link" href="#content">Skip to content</a>
-<h1><a href="#top">Jack McNiel</a></h1>
-
-<nav class="section-nav" aria-label="Page sections">
-
-- [About](#about)
-- [News](#news)
-- [Experience](#experience)
-- [Teaching](#teaching)
-
-</nav>
-
-::: {.icon-links}
-<!-- links.js makes the email address clickable. Keep the two halves separate. -->
-<a class="contact-text" data-user="jomcniel" data-domain="gmail.com">jomcniel [at] gmail [dot] com</a>
-
-[CV](cv.qmd){.contact-text}
-
-<a href="https://www.linkedin.com/in/jackmcniel/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a>
-:::
-
-</header>
+{{< include _sidebar.qmd >}}
 
 <main id="content" tabindex="-1">
 
@@ -91,80 +65,6 @@ May 2024
 
 :   Received a [Summer Internship Grant Program](https://www.northwestern.edu/careers/programs-opportunities/sigp/){target="_blank" rel="noopener"} award from Northwestern Career Advancement to support my data science internship at [Children's Mercy](https://www.childrensmercy.org/){target="_blank" rel="noopener"}.
 :::
-
-<!-- ============ EXPERIENCE ============ -->
-
-## Professional Experience {#experience}
-
-<!-- Each "group" is one organization, with a row for each role. -->
-
-::::: {.entries}
-
-:::: {.group}
-[Wipfli]{.details}
-
-2026–
-
-:   **Associate, Data & Analytics**
-
-2026
-
-:   **Data & Analytics Consulting Intern**
-::::
-
-:::: {.group}
-[Analytics Arts]{.details}
-
-2025
-
-:   **Data Science Intern**
-::::
-
-:::: {.group}
-[Redwood Literacy]{.details}
-
-2025
-
-:   **Data Science Intern**
-::::
-
-:::: {.group}
-[Children's Mercy]{.details}
-
-2024
-
-:   **Data Science Intern**
-::::
-
-:::::
-
-<!-- ============ TEACHING ============ -->
-
-## Teaching {#teaching}
-
-::::: {.entries}
-
-:::: {.group}
-[Undergraduate Teaching Assistant, Department of Statistics and Data Science, Northwestern University]{.details}
-
-Winter 2027
-
-:   **Data Visualization (STAT 302-0)**
-
-Fall 2026
-
-:   **Data Visualization (STAT 302-0)**
-
-Spring 2026
-
-:   **Data Visualization (STAT 302-0)**
-
-Spring 2025
-
-:   **Introduction to Statistics and Data Science (STAT 202-0)**
-::::
-
-:::::
 
 ::::::
 

@@ -4,10 +4,16 @@ pagetitle: "Page not found | Jack McNiel"
 
 <!-- Shown for any address on the site that doesn't exist. -->
 
-<main class="simple-page">
+:::::::: {.site}
 
-<h1>Page not found</h1>
+{{< include _sidebar.qmd >}}
+
+<main id="content" tabindex="-1">
+
+## Page not found
 
 [Back to home](index.qmd)
 
 </main>
+
+::::::::

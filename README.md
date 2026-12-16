@@ -6,14 +6,15 @@ My academic website, built with [Quarto](https://quarto.org) and published free 
 
 | File | What it does |
 | --- | --- |
-| `index.qmd` | All the text on the main page, in Markdown. **You'll edit this most.** |
+| `index.qmd` | The About page: photo, bio, and news. **You'll edit this most.** |
+| `experience.qmd` | The Experience page. |
+| `_sidebar.qmd` | The left column, shared by every page: name, page links, email, CV, and LinkedIn. |
 | `cv.qmd` | Stand-in page for the CV link until the PDF is ready. |
 | `custom.scss` | How the site looks. Colors, fonts, sizes, and spacing are settings at the top. |
 | `404.qmd` | The "Page not found" page. |
 | `images/` | Your photo, the tab icon, the link-preview picture, and project images for the saved Research section. |
 | `_research-section.md` | The Research section, saved for later. Not on the site. |
 | `_quarto.yml` | Site-wide Quarto settings. |
-| `scroll-spy.js` | Highlights the link for the section you're reading. |
 | `links.js` | Makes the email address clickable while hiding it from spam bots, and tells screen readers which links open in a new tab. |
 | `.github/workflows/publish.yml` | Tells GitHub how to build and publish the site. |
 | `.gitignore` | Lists files Git should ignore, such as the built site. |
@@ -33,7 +34,7 @@ The `quarto` command is a shortcut to the copy of Quarto inside the Positron app
 
 ## Edit the text
 
-Open `index.qmd`, change the words, and save. Some things you'll see in it:
+Open `index.qmd` (About) or `experience.qmd` (Experience), change the words, and save. Some things you'll see in them:
 
 - `**bold**` makes bold text, and `[words](https://example.com)` makes a link.
 - For a link to another website, add `{target="_blank" rel="noopener"}` right after it so it opens in a new tab. Screen readers are told so automatically.
@@ -49,7 +50,7 @@ Sep 2026
 :   Started my honors thesis with [Matthew Kay](https://www.mjskay.com){target="_blank" rel="noopener"}.
 ```
 
-To add a job, copy a whole block from the experience list, from `:::: {.group}` to the closing `::::`, and change the text:
+To add a job, copy a whole block in `experience.qmd`, from `:::: {.group}` to the closing `::::`, and change the text:
 
 ```markdown
 :::: {.group}
@@ -63,9 +64,16 @@ To add a job, copy a whole block from the experience list, from `:::: {.group}` 
 
 If you have another role at the same organization, or another term of teaching, add its date and title inside the existing block instead. Newest goes first.
 
+## Add a page
+
+1. Copy `experience.qmd` to a new file, such as `projects.qmd`, and change its `pagetitle`, `description`, and text.
+2. In `_quarto.yml`, add the new file under `render:`. Then add `current-projects: "false"` next to the two `current-` lines.
+3. At the top of the new file, replace the `current-experience` line with `current-projects: page`. This highlights its link.
+4. In `_sidebar.qmd`, copy the Experience line in the page links and change all the names in it to match.
+
 ## Change your email address
 
-In `index.qmd`, find the line with `data-user` and `data-domain`. Change the part before the @ in `data-user`, the part after it in `data-domain`, and the spelled-out text people see. Never write the whole address with an @ anywhere in this repository, since spam bots look for that. `links.js` joins the two halves when someone clicks.
+In `_sidebar.qmd`, find the line with `data-user` and `data-domain`. Change the part before the @ in `data-user`, the part after it in `data-domain`, and the spelled-out text people see. Never write the whole address with an @ anywhere in this repository, since spam bots look for that. `links.js` joins the two halves when someone clicks.
 
 ## Change your photo
 
@@ -76,7 +84,7 @@ In `index.qmd`, find the line with `data-user` and `data-domain`. Change the par
 
 - **Tab icon:** `images/favicon.png` (32 × 32 pixels) and `images/apple-touch-icon.png` (180 × 180, for phone home screens).
 - **Link preview:** `images/og-card.png` (1200 × 630) is the picture shown when someone shares the site. It says what you do, so replace it if that changes.
-- **Description:** the `description` line in `_quarto.yml` is what search engines and link previews show.
+- **Description:** the `description` line in `_quarto.yml` is what search engines and link previews show. A page can have its own at the top of its file, as `experience.qmd` does.
 
 To replace a picture, save the new one under the same name and size. Other sites keep old previews for a while.
 
@@ -84,13 +92,11 @@ To replace a picture, save the new one under the same name and size. Other sites
 
 The Research section, with both projects, is saved in `_research-section.md`. Quarto skips files that start with an underscore, so it isn't on the site. To restore it:
 
-1. In `index.qmd`, add this line where the section should go, with a blank line above and below it. Just before the `EXPERIENCE` comment works well:
+In `experience.qmd`, add this line where the section should go, with a blank line above and below it. Just before the `PROFESSIONAL` comment works well:
 
-   ```markdown
-   {{< include _research-section.md >}}
-   ```
-
-2. Add `- [Research](#research)` to the section links near the top of `index.qmd`, in the same order as the sections on the page.
+```markdown
+{{< include _research-section.md >}}
+```
 
 The project images are still in `images/` and will publish again with the section. They're placeholders, so replace them with your own: 3:2, sideways, 240 × 160 pixels or larger. Update the file names and the `fig-alt` descriptions in `_research-section.md`. Screen readers read those descriptions aloud.
 
@@ -99,7 +105,7 @@ The project images are still in `images/` and will publish again with the sectio
 The "CV" link at the bottom of the left column goes to `cv.qmd`, a stand-in page that says the CV is in progress and asks search engines not to list it. When the PDF is ready:
 
 1. Create a folder called `files` and put your PDF in it as `cv.pdf`.
-2. In `index.qmd`, change `[CV](cv.qmd)` to `[CV](files/cv.pdf)`. Leave the `{.contact-text}` after it alone.
+2. In `_sidebar.qmd`, change `[CV](cv.qmd)` to `[CV](files/cv.pdf)`. Leave the `{.contact-text}` after it alone.
 3. In `_quarto.yml`, delete the line `- cv.qmd` under `render:`, and add this line under `resources:`, lined up with `- links.js`:
 
    ```yaml

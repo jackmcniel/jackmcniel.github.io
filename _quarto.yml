@@ -5,10 +5,10 @@ project:
   output-dir: _site
   render:
     - index.qmd            # only the pages listed here (keeps README.md from becoming one)
+    - experience.qmd
     - cv.qmd
     - 404.qmd
   resources:               # files copied into the published site as they are
-    - scroll-spy.js
     - links.js
     - images/apple-touch-icon.png
 
@@ -25,6 +25,11 @@ lang: en
 # Shown by search engines and in link previews. (Quarto only uses it from here,
 # not from under "website" above.)
 description: "Jack McNiel is a Northwestern University senior researching how people learn to read, question, and work with data outside formal classrooms."
+
+# Which page link is highlighted in the left column. None by default; index.qmd
+# and experience.qmd each turn theirs on.
+current-about: "false"
+current-experience: "false"
 
 format:
   html:
@@ -43,5 +48,4 @@ format:
         <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
     include-after-body:
       text: |
-        <script src="/scroll-spy.js"></script>
         <script src="/links.js"></script>

@@ -1,0 +1,93 @@
+---
+pagetitle: "Experience | Jack McNiel"
+description: "Research, professional, and teaching experience of Jack McNiel, a Northwestern University senior."
+current-experience: page      # highlights "Experience" in the left column
+---
+
+:::::::: {.site}
+
+{{< include _sidebar.qmd >}}
+
+<main id="content" tabindex="-1">
+
+:::::: {.sections}
+
+<!-- ============ PROFESSIONAL ============ -->
+
+## Professional Experience {#experience}
+
+<!-- Each "group" is one organization, with a row for each role. -->
+
+::::: {.entries}
+
+:::: {.group}
+[Wipfli]{.details}
+
+2026–
+
+:   **Associate, Data & Analytics**
+
+2026
+
+:   **Data & Analytics Consulting Intern**
+::::
+
+:::: {.group}
+[Analytics Arts]{.details}
+
+2025
+
+:   **Data Science Intern**
+::::
+
+:::: {.group}
+[Redwood Literacy]{.details}
+
+2025
+
+:   **Data Science Intern**
+::::
+
+:::: {.group}
+[Children's Mercy]{.details}
+
+2024
+
+:   **Data Science Intern**
+::::
+
+:::::
+
+<!-- ============ TEACHING ============ -->
+
+## Teaching {#teaching}
+
+::::: {.entries}
+
+:::: {.group}
+[Undergraduate Teaching Assistant, Department of Statistics and Data Science, Northwestern University]{.details}
+
+Winter 2027
+
+:   **Data Visualization (STAT 302-0)**
+
+Fall 2026
+
+:   **Data Visualization (STAT 302-0)**
+
+Spring 2026
+
+:   **Data Visualization (STAT 302-0)**
+
+Spring 2025
+
+:   **Introduction to Statistics and Data Science (STAT 202-0)**
+::::
+
+:::::
+
+::::::
+
+</main>
+
+::::::::
