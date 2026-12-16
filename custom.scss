@@ -351,7 +351,7 @@ section + section {
 // =====================================================================
 // PROJECTS
 // Not on the page right now. These styles are for _research-section.md; the
-// README explains how to bring that section back.
+// README explains how to bring the projects back.
 // =====================================================================
 
 .project {
@@ -376,6 +376,10 @@ section + section {
   p:last-child {
     margin-bottom: 0;
   }
+}
+
+.entries + .intro {
+  margin-top: $block-gap;
 }
 
 // The first project also gets a line above it.
@@ -442,14 +446,14 @@ section + section {
   color: $color-secondary;
 }
 
-// One organization: its name sits above its rows, lined up with them.
+// One organization: its name sits above its rows, lined up with the heading.
 .group {
   & + & {
     margin-top: $block-gap;
   }
 
   > p {
-    margin: 0 0 $role-gap $dates-width;
+    margin: 0 0 $role-gap;
   }
 
   dl {

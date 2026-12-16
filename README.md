@@ -7,13 +7,13 @@ My academic website, built with [Quarto](https://quarto.org) and published free 
 | File | What it does |
 | --- | --- |
 | `index.qmd` | The About page: photo, bio, and news. **You'll edit this most.** |
-| `experience.qmd` | The Experience page. |
+| `experience.qmd` | The Experience page: research, professional, and teaching. |
 | `_sidebar.qmd` | The left column, shared by every page: name, page links, email, CV, and LinkedIn. |
 | `cv.qmd` | Stand-in page for the CV link until the PDF is ready. |
 | `custom.scss` | How the site looks. Colors, fonts, sizes, and spacing are settings at the top. |
 | `404.qmd` | The "Page not found" page. |
-| `images/` | Your photo, the tab icon, the link-preview picture, and project images for the saved Research section. |
-| `_research-section.md` | The Research section, saved for later. Not on the site. |
+| `images/` | Your photo, the tab icon, the link-preview picture, and images for the saved research projects. |
+| `_research-section.md` | Research project descriptions, saved for later. Not on the site. |
 | `_quarto.yml` | Site-wide Quarto settings. |
 | `links.js` | Makes the email address clickable while hiding it from spam bots, and tells screen readers which links open in a new tab. |
 | `.github/workflows/publish.yml` | Tells GitHub how to build and publish the site. |
@@ -62,6 +62,8 @@ To add a job, copy a whole block in `experience.qmd`, from `:::: {.group}` to th
 ::::
 ```
 
+To add something in regular weight after the role, such as an advisor, put it after the closing `**`.
+
 If you have another role at the same organization, or another term of teaching, add its date and title inside the existing block instead. Newest goes first.
 
 ## Add a page
@@ -88,17 +90,15 @@ In `_sidebar.qmd`, find the line with `data-user` and `data-domain`. Change the 
 
 To replace a picture, save the new one under the same name and size. Other sites keep old previews for a while.
 
-## Bring back the Research section
+## Bring back the research projects
 
-The Research section, with both projects, is saved in `_research-section.md`. Quarto skips files that start with an underscore, so it isn't on the site. To restore it:
-
-In `experience.qmd`, add this line where the section should go, with a blank line above and below it. Just before the `PROFESSIONAL` comment works well:
+An introduction and two project descriptions are saved in `_research-section.md`. Quarto skips files that start with an underscore, so they aren't on the site. To show them in the Research section, add this line to `experience.qmd`, with a blank line above and below it, just before the `PROFESSIONAL` comment:
 
 ```markdown
 {{< include _research-section.md >}}
 ```
 
-The project images are still in `images/` and will publish again with the section. They're placeholders, so replace them with your own: 3:2, sideways, 240 × 160 pixels or larger. Update the file names and the `fig-alt` descriptions in `_research-section.md`. Screen readers read those descriptions aloud.
+The project images are still in `images/` and will publish again with the projects. They're placeholders, so replace them with your own: 3:2, sideways, 240 × 160 pixels or larger. Update the file names and the `fig-alt` descriptions in `_research-section.md`. Screen readers read those descriptions aloud.
 
 ## Swap in your CV
 

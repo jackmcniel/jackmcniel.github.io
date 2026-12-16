@@ -1,5 +1,3 @@
-## Research {#research}
-
 ::: {.intro}
 Most of my work asks how people learn with and from data outside formal education. I combine qualitative fieldwork with surveys and standardized assessments.
 :::

@@ -12,11 +12,35 @@ current-experience: page      # highlights "Experience" in the left column
 
 :::::: {.sections}
 
-<!-- ============ PROFESSIONAL ============ -->
+<!-- ============ RESEARCH ============ -->
 
-## Professional Experience {#experience}
+## Research {#research}
 
 <!-- Each "group" is one organization, with a row for each role. -->
+
+::::: {.entries}
+
+:::: {.group}
+[Midwest Uncertainty Collective]{.details}
+
+2025–
+
+:   **Undergraduate Researcher**, advised by Matthew Kay
+::::
+
+:::: {.group}
+[Spatial Thinking and Representations Lab]{.details}
+
+2024–
+
+:   **Undergraduate Research Assistant**, advised by David Uttal
+::::
+
+:::::
+
+<!-- ============ PROFESSIONAL ============ -->
+
+## Professional {#professional}
 
 ::::: {.entries}
 
