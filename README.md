@@ -102,10 +102,10 @@ The project images are still in `images/` and will publish again with the projec
 
 ## Swap in your CV
 
-The "CV" link at the bottom of the left column goes to `cv.qmd`, a stand-in page that says the CV is in progress and asks search engines not to list it. When the PDF is ready:
+The CV icon at the bottom of the left column goes to `cv.qmd`, a stand-in page that says the CV is in progress and asks search engines not to list it. When the PDF is ready:
 
 1. Create a folder called `files` and put your PDF in it as `cv.pdf`.
-2. In `_sidebar.qmd`, change `[CV](cv.qmd)` to `[CV](files/cv.pdf)`. Leave the `{.contact-text}` after it alone.
+2. In `_sidebar.qmd`, change `(cv.qmd)` to `(files/cv.pdf)`. It's near the end of the long line that draws the CV icon; leave the rest of that line alone.
 3. In `_quarto.yml`, delete the line `- cv.qmd` under `render:`, and add this line under `resources:`, lined up with `- links.js`:
 
    ```yaml
