@@ -10,11 +10,11 @@ project:
     - 404.qmd
   resources:               # files copied into the published site as they are
     - links.js
-    - images/apple-touch-icon.png
+    - images/mii-180.png
 
 website:
   site-url: https://jackmcniel.github.io   # change this when jackmcniel.com is connected
-  favicon: images/favicon.png
+  favicon: images/mii-32.png
   image: images/og-card.png                # picture shown when the site is shared as a link
   open-graph: true
   twitter-card: true
@@ -45,7 +45,7 @@ format:
 
     include-in-header:
       text: |
-        <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+        <link rel="apple-touch-icon" href="/images/mii-180.png">
     include-after-body:
       text: |
         <script src="/links.js"></script>

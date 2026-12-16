@@ -84,7 +84,7 @@ In `_sidebar.qmd`, find the line with `data-user` and `data-domain`. Change the 
 
 ## Change the tab icon, link preview, or site description
 
-- **Tab icon:** `images/favicon.png` (32 × 32 pixels) and `images/apple-touch-icon.png` (180 × 180, for phone home screens).
+- **Tab icon:** `images/mii-32.png` (32 × 32 pixels) and `images/mii-180.png` (180 × 180, for phone home screens). Both are the face from `images/mii.png`, cropped. `_quarto.yml` points to them.
 - **Link preview:** `images/og-card.png` (1200 × 630) is the picture shown when someone shares the site. It says what you do, so replace it if that changes.
 - **Description:** the `description` line in `_quarto.yml` is what search engines and link previews show. A page can have its own at the top of its file, as `experience.qmd` does.
 
